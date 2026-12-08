@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+TestResults/
+artifacts/
+*.user
+*.tmp
+docs/rendered/
+运行程序/
+docs/verification/git-log.txt
