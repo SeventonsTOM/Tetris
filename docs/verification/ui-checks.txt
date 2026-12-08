@@ -1,0 +1,12 @@
+PASS: initial ready
+PASS: Enter starts once
+PASS: held rotation fires once
+PASS: held P remains paused
+PASS: P release and press resumes
+PASS: focus loss pauses
+PASS: resize keeps pause
+PASS: close completed within three seconds
+PASS: initial state, Enter, rotation debounce, pause debounce, resume, focus loss, hard drop rendering, resize rendering, async close.
+PASS: storage failure offers retry
+PASS: close completed within three seconds
+PASS: storage failure is nonfatal, retry button visible, close handles failed save.

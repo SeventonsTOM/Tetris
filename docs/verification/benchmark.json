@@ -1,0 +1,14 @@
+{
+  "measuredAt": "2026-12-08T20:31:12.8612232+08:00",
+  "framework": ".NET 10.0.12",
+  "os": "Microsoft Windows 10.0.22631",
+  "build": "Release",
+  "seed": 42,
+  "samples": 50000,
+  "warmup": 2000,
+  "meanMicroseconds": 1.2840199999999151,
+  "p95Microseconds": 5.6,
+  "maxMicroseconds": 132.7,
+  "restarts": 958,
+  "scope": "Apply \u002B Advance(16ms) \u002B Snapshot; includes restart; excludes UI and disk IO"
+}

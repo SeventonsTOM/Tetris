@@ -1,0 +1,295 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e556848e-df52-4458-8eed-a14eebfd92c0" name="seventonsTOM@SEVENTONSTOM 2026-12-08 20:40:59" runUser="SEVENTONSTOM\seventonsTOM" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T20:40:59.3521453+08:00" queuing="2026-12-08T20:40:59.3521456+08:00" start="2026-12-08T20:40:58.4464323+08:00" finish="2026-12-08T20:41:00.0173465+08:00" />
+  <TestSettings name="default" id="7cb5e6f2-9525-417d-994e-c13b31910b29">
+    <Deployment runDeploymentRoot="seventonsTOM_SEVENTONSTOM_2026-12-08_20_40_59" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9d8cb8a9-94dd-4bd6-8987-c668e506331f" testId="46b92d9d-d241-fbda-e4d1-ef30cc7be52c" testName="Tetris.Tests.GameTests.GhostStopsOnFloorWithoutChangingActivePiece" computerName="SEVENTONSTOM" duration="00:00:00.0000793" startTime="2026-12-08T20:40:59.8342256+08:00" endTime="2026-12-08T20:40:59.8342529+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d8cb8a9-94dd-4bd6-8987-c668e506331f" />
+    <UnitTestResult executionId="3078718d-5238-4cd2-a840-5fe828b9583c" testId="d6e1254b-4ef6-da8a-3c68-7897b86ce4a0" testName="Tetris.Tests.StorageTests.CorruptPrimaryRecoversBackupAndCanBeRepaired" computerName="SEVENTONSTOM" duration="00:00:00.0071000" startTime="2026-12-08T20:40:59.3560415+08:00" endTime="2026-12-08T20:40:59.3628374+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3078718d-5238-4cd2-a840-5fe828b9583c" />
+    <UnitTestResult executionId="00b96ea9-fa48-4fbc-9cae-e23efe158c21" testId="05ee4dfc-0f59-c5e1-3f7e-787775a7559e" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: L)" computerName="SEVENTONSTOM" duration="00:00:00.0000075" startTime="2026-12-08T20:40:59.3337636+08:00" endTime="2026-12-08T20:40:59.3337944+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00b96ea9-fa48-4fbc-9cae-e23efe158c21" />
+    <UnitTestResult executionId="b29f460a-6741-401f-9a0d-0c8f9f7f42c2" testId="881072af-4e57-1c15-60fd-e4591b8093ad" testName="Tetris.Tests.GameTests.LevelIncreasesAtTenLinesAndSpeedsUp" computerName="SEVENTONSTOM" duration="00:00:00.0013817" startTime="2026-12-08T20:40:59.8357663+08:00" endTime="2026-12-08T20:40:59.8361336+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b29f460a-6741-401f-9a0d-0c8f9f7f42c2" />
+    <UnitTestResult executionId="03c25dce-ab52-48b0-b2c5-e0515d3bbe45" testId="763058f0-4e0f-240b-d0e1-44b30bb32810" testName="Tetris.Tests.GameTests.RotationKicksAwayFromRightWall" computerName="SEVENTONSTOM" duration="00:00:00.0000858" startTime="2026-12-08T20:40:59.8348359+08:00" endTime="2026-12-08T20:40:59.8348626+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03c25dce-ab52-48b0-b2c5-e0515d3bbe45" />
+    <UnitTestResult executionId="586ef9f5-3711-464d-baa8-2b2886eccc50" testId="c069d147-6e5e-ebf9-0308-9c527346a965" testName="Tetris.Tests.StorageTests.NegativeScoreCannotBePersisted" computerName="SEVENTONSTOM" duration="00:00:00.0002461" startTime="2026-12-08T20:40:59.3635676+08:00" endTime="2026-12-08T20:40:59.3636083+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="586ef9f5-3711-464d-baa8-2b2886eccc50" />
+    <UnitTestResult executionId="73d80d35-c2f9-4cb4-8d8f-33c8095524d7" testId="a93b1717-d390-cfd3-e381-28a578596103" testName="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 2)" computerName="SEVENTONSTOM" duration="00:00:00.0000488" startTime="2026-12-08T20:40:59.3147932+08:00" endTime="2026-12-08T20:40:59.3148227+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73d80d35-c2f9-4cb4-8d8f-33c8095524d7" />
+    <UnitTestResult executionId="a95c962d-38fe-46b6-a4fa-8b52e062a7bc" testId="bc4d86b2-4ebc-1d43-fefa-a70bb35eea57" testName="Tetris.Tests.StorageTests.OversizedXmlIsRejectedWithoutParsingIt" computerName="SEVENTONSTOM" duration="00:00:00.0008982" startTime="2026-12-08T20:40:59.3687844+08:00" endTime="2026-12-08T20:40:59.3694023+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a95c962d-38fe-46b6-a4fa-8b52e062a7bc" />
+    <UnitTestResult executionId="15b37f2d-d8e3-4036-aeae-8d4aac899139" testId="0de3ea32-7407-825c-7337-6f0ceb1ecea9" testName="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;HighScore&gt;&lt;Version&gt;1&lt;/Version&gt;&lt;Score&gt;-1&lt;/Score&gt;&lt;/&quot;···)" computerName="SEVENTONSTOM" duration="00:00:00.0025906" startTime="2026-12-08T20:40:59.3421891+08:00" endTime="2026-12-08T20:40:59.3422230+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15b37f2d-d8e3-4036-aeae-8d4aac899139" />
+    <UnitTestResult executionId="e612e55d-813b-4c3f-b08e-77a04ad7cdc9" testId="d8b11cf6-9fe8-08e6-b239-9a0ac714a112" testName="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 1)" computerName="SEVENTONSTOM" duration="00:00:00.0000450" startTime="2026-12-08T20:40:59.3150816+08:00" endTime="2026-12-08T20:40:59.3151121+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e612e55d-813b-4c3f-b08e-77a04ad7cdc9" />
+    <UnitTestResult executionId="41620d3d-5214-4d2e-8de7-1503cd4a4689" testId="f997b360-5971-8b12-c060-a5889bc8f9a3" testName="Tetris.Tests.GameTests.InvalidCommandsAndNegativeTimeHaveNoEffect" computerName="SEVENTONSTOM" duration="00:00:00.0000741" startTime="2026-12-08T20:40:59.8345393+08:00" endTime="2026-12-08T20:40:59.8345646+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41620d3d-5214-4d2e-8de7-1503cd4a4689" />
+    <UnitTestResult executionId="7dff21c2-d5d6-40fd-b930-d0d9a1731ffa" testId="aac7c7df-4875-ad52-2554-03ba45ef6f49" testName="Tetris.Tests.StorageTests.ReadonlyDirectoryReportsFailureAndRecoversAfterPermissionRestored" computerName="SEVENTONSTOM" duration="00:00:00.0068710" startTime="2026-12-08T20:40:59.3433293+08:00" endTime="2026-12-08T20:40:59.3471808+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7dff21c2-d5d6-40fd-b930-d0d9a1731ffa" />
+    <UnitTestResult executionId="261482db-ee3a-4c47-9518-13038f9b99ce" testId="d71aa44e-3185-1078-c8ee-336d3930d103" testName="Tetris.Tests.GameTests.NonAdjacentFullRowsAreBothRemoved" computerName="SEVENTONSTOM" duration="00:00:00.0001740" startTime="2026-12-08T20:40:59.3171462+08:00" endTime="2026-12-08T20:40:59.3171737+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="261482db-ee3a-4c47-9518-13038f9b99ce" />
+    <UnitTestResult executionId="8d76951d-4c69-4f21-8e3f-9abc75fb10df" testId="48413ee5-ec11-3c1b-fa26-449a36a61fec" testName="Tetris.Tests.StorageTests.LockedFileReportsFailureAndRetryWorks" computerName="SEVENTONSTOM" duration="00:00:00.0064406" startTime="2026-12-08T20:40:59.3474665+08:00" endTime="2026-12-08T20:40:59.3536897+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d76951d-4c69-4f21-8e3f-9abc75fb10df" />
+    <UnitTestResult executionId="f3958fda-b267-4cde-b425-7771f37b6ef5" testId="d0b7c275-8970-1135-8e03-fe8d88b0439f" testName="Tetris.Tests.StorageTests.MissingSaveReturnsZeroAndCreatesDirectoryOnSave" computerName="SEVENTONSTOM" duration="00:00:00.0128752" startTime="2026-12-08T20:40:59.3430304+08:00" endTime="2026-12-08T20:40:59.3430683+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3958fda-b267-4cde-b425-7771f37b6ef5" />
+    <UnitTestResult executionId="085b79fc-fb04-40ac-ac40-9ace62dbfc57" testId="ce9a7fd1-0ea5-4d29-e2ad-8f1d91e5393a" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: J)" computerName="SEVENTONSTOM" duration="00:00:00.0000086" startTime="2026-12-08T20:40:59.3330725+08:00" endTime="2026-12-08T20:40:59.3331305+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="085b79fc-fb04-40ac-ac40-9ace62dbfc57" />
+    <UnitTestResult executionId="375af30b-62ce-48f9-ba8d-b946cdd300a1" testId="e6937da8-448e-3a40-41e9-447ed85423ca" testName="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;HighScore&gt;&lt;Version&gt;2&lt;/Version&gt;&lt;Score&gt;100&lt;/Score&gt;&lt;&quot;···)" computerName="SEVENTONSTOM" duration="00:00:00.0024267" startTime="2026-12-08T20:40:59.3416952+08:00" endTime="2026-12-08T20:40:59.3419881+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="375af30b-62ce-48f9-ba8d-b946cdd300a1" />
+    <UnitTestResult executionId="692fbf0b-b884-4dab-8097-fdea2172a81f" testId="8994369a-200e-53a6-8ea4-e5f72225da10" testName="Tetris.Tests.GameTests.SimultaneousLeftRightCancelAndClearRemovesHeldKeys" computerName="SEVENTONSTOM" duration="00:00:00.0093636" startTime="2026-12-08T20:40:59.3159173+08:00" endTime="2026-12-08T20:40:59.3159431+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="692fbf0b-b884-4dab-8097-fdea2172a81f" />
+    <UnitTestResult executionId="5d2faf9d-b092-4f59-80f3-975d5d5b5710" testId="14be39da-41c8-9a76-58a6-cbfa96f1d7a4" testName="Tetris.Tests.StorageTests.SaveNeverLowersExistingHighScoreAndKeepsBackup" computerName="SEVENTONSTOM" duration="00:00:00.0044015" startTime="2026-12-08T20:40:59.3696544+08:00" endTime="2026-12-08T20:40:59.3738478+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d2faf9d-b092-4f59-80f3-975d5d5b5710" />
+    <UnitTestResult executionId="ea71e10e-bd05-4ab2-91bc-64689998ca5f" testId="7c0c7707-98fd-f815-16d8-10ae00ce1906" testName="Tetris.Tests.GameTests.PauseFreezesInputAndTime" computerName="SEVENTONSTOM" duration="00:00:00.0029370" startTime="2026-12-08T20:40:59.3162290+08:00" endTime="2026-12-08T20:40:59.3168619+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea71e10e-bd05-4ab2-91bc-64689998ca5f" />
+    <UnitTestResult executionId="8a64fa52-49cc-4d2a-9ae4-d6d4e189f0be" testId="3501babb-7d01-0e32-3993-523ea194eeda" testName="Tetris.Tests.GameTests.RowCompactionPreservesCellsAboveClearedRows" computerName="SEVENTONSTOM" duration="00:00:00.0001397" startTime="2026-12-08T20:40:59.3412365+08:00" endTime="2026-12-08T20:40:59.3412713+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a64fa52-49cc-4d2a-9ae4-d6d4e189f0be" />
+    <UnitTestResult executionId="0724f523-fc37-44aa-af51-cd428ab298a7" testId="8b6fb5e8-ad26-3900-de44-880235c20577" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: I)" computerName="SEVENTONSTOM" duration="00:00:00.0010008" startTime="2026-12-08T20:40:59.3318554+08:00" endTime="2026-12-08T20:40:59.3319037+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0724f523-fc37-44aa-af51-cd428ab298a7" />
+    <UnitTestResult executionId="7e560cee-2289-4c57-936b-2335be8a17cd" testId="8000c0af-05df-434b-16f9-8f5c5fbd4869" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: T)" computerName="SEVENTONSTOM" duration="00:00:00.0000123" startTime="2026-12-08T20:40:59.3326678+08:00" endTime="2026-12-08T20:40:59.3326965+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e560cee-2289-4c57-936b-2335be8a17cd" />
+    <UnitTestResult executionId="c60dd6ac-c5d0-470f-b3f2-905c460e2cb4" testId="fddd2fe9-bcf7-a59b-4c59-06650b27ed38" testName="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;not xml&quot;)" computerName="SEVENTONSTOM" duration="00:00:00.0024656" startTime="2026-12-08T20:40:59.3424248+08:00" endTime="2026-12-08T20:40:59.3424652+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c60dd6ac-c5d0-470f-b3f2-905c460e2cb4" />
+    <UnitTestResult executionId="5eee7d42-3d2e-43ca-963a-f8e7bc003bb3" testId="f8adb7b6-c8ac-ad61-8899-f02d87924fbd" testName="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;HighScore&gt;&lt;Score&gt;999999999999999999999999&lt;/Score&gt;&quot;···)" computerName="SEVENTONSTOM" duration="00:00:00.0038934" startTime="2026-12-08T20:40:59.3168347+08:00" endTime="2026-12-08T20:40:59.3415093+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5eee7d42-3d2e-43ca-963a-f8e7bc003bb3" />
+    <UnitTestResult executionId="f4c69208-e315-476d-9f56-9138d8879ce0" testId="91a0cc97-54cc-d74e-049c-5a856ee0f9e7" testName="Tetris.Tests.StorageTests.ReadonlyFileReportsFailureWithoutLosingOldScore" computerName="SEVENTONSTOM" duration="00:00:00.0052922" startTime="2026-12-08T20:40:59.3640620+08:00" endTime="2026-12-08T20:40:59.3684601+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4c69208-e315-476d-9f56-9138d8879ce0" />
+    <UnitTestResult executionId="7ba2adad-4a7f-4601-84d4-ee9ceabddf6e" testId="c72584ec-8f82-3ae4-83fd-ff448efe1ce8" testName="Tetris.Tests.GameTests.RapidRandomInputsMaintainBoardAndCollisionInvariants" computerName="SEVENTONSTOM" duration="00:00:00.5124241" startTime="2026-12-08T20:40:59.3419493+08:00" endTime="2026-12-08T20:40:59.8323492+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ba2adad-4a7f-4601-84d4-ee9ceabddf6e" />
+    <UnitTestResult executionId="b500763e-8d8f-4627-a679-dcc4f3563bb3" testId="1516626c-be7e-9b83-1995-b06fe1a46df1" testName="Tetris.Tests.GameTests.BoardIsExactly12By16AndStartsEmpty" computerName="SEVENTONSTOM" duration="00:00:00.0001126" startTime="2026-12-08T20:40:59.8351707+08:00" endTime="2026-12-08T20:40:59.8351953+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b500763e-8d8f-4627-a679-dcc4f3563bb3" />
+    <UnitTestResult executionId="c0d7120a-1bd2-404f-80e4-54db0b6a7200" testId="322bef6e-7892-1f27-25ab-9da6b47fb2f0" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: S)" computerName="SEVENTONSTOM" duration="00:00:00.0000104" startTime="2026-12-08T20:40:59.3334573+08:00" endTime="2026-12-08T20:40:59.3334923+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0d7120a-1bd2-404f-80e4-54db0b6a7200" />
+    <UnitTestResult executionId="c4fd51cd-288e-4fb5-a42b-7e78d6116475" testId="95fc8db2-6788-718f-798c-ff46d7921b83" testName="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 3)" computerName="SEVENTONSTOM" duration="00:00:00.0001711" startTime="2026-12-08T20:40:59.3140122+08:00" endTime="2026-12-08T20:40:59.3140532+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4fd51cd-288e-4fb5-a42b-7e78d6116475" />
+    <UnitTestResult executionId="877fc6ba-60f5-4ce4-b5a2-dab49754ceec" testId="5a115c6a-216d-b5db-c6d6-251fa9e8e443" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: O)" computerName="SEVENTONSTOM" duration="00:00:00.0001073" startTime="2026-12-08T20:40:59.3323422+08:00" endTime="2026-12-08T20:40:59.3323870+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="877fc6ba-60f5-4ce4-b5a2-dab49754ceec" />
+    <UnitTestResult executionId="f55a8816-72aa-4f74-b68e-02b379d7ba4c" testId="a7378192-0bd2-e41d-8ee5-0ffaea77d184" testName="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 4)" computerName="SEVENTONSTOM" duration="00:00:00.0088885" startTime="2026-12-08T20:40:59.3039780+08:00" endTime="2026-12-08T20:40:59.3045388+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f55a8816-72aa-4f74-b68e-02b379d7ba4c" />
+    <UnitTestResult executionId="6613e9c7-19d4-4264-9f1f-094582b063cf" testId="f632c50d-0584-6a07-1113-b792054efd55" testName="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;!DOCTYPE a [&lt;!ENTITY x SYSTEM 'file:///never-read&quot;···)" computerName="SEVENTONSTOM" duration="00:00:00.0225008" startTime="2026-12-08T20:40:59.3028886+08:00" endTime="2026-12-08T20:40:59.3165357+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6613e9c7-19d4-4264-9f1f-094582b063cf" />
+    <UnitTestResult executionId="4555f1b9-7cae-4d8f-8113-ed165944fdb9" testId="150bb9b3-9644-d7b5-b0ab-d93213c50784" testName="Tetris.Tests.GameTests.SnapshotDeepCopiesBoardAndFutureRandomSequence" computerName="SEVENTONSTOM" duration="00:00:00.0015935" startTime="2026-12-08T20:40:59.8354367+08:00" endTime="2026-12-08T20:40:59.8354595+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4555f1b9-7cae-4d8f-8113-ed165944fdb9" />
+    <UnitTestResult executionId="0cba35ae-4e72-4f25-ad16-b84757aaf2ed" testId="787f6d12-5e83-6806-bbbf-6c6bbca07e0c" testName="Tetris.Tests.GameTests.LongStallDoesNotDropManyRowsAtOnce" computerName="SEVENTONSTOM" duration="00:00:00.0000571" startTime="2026-12-08T20:40:59.3414820+08:00" endTime="2026-12-08T20:40:59.3417126+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0cba35ae-4e72-4f25-ad16-b84757aaf2ed" />
+    <UnitTestResult executionId="347cc35a-777b-4dac-88fc-1394b200e574" testId="7c0e1ca3-df02-0b96-5400-52482dcac777" testName="Tetris.Tests.GameTests.CollisionRejectsWallsFloorAndOccupiedCells" computerName="SEVENTONSTOM" duration="00:00:00.0001604" startTime="2026-12-08T20:40:59.8335568+08:00" endTime="2026-12-08T20:40:59.8336032+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="347cc35a-777b-4dac-88fc-1394b200e574" />
+    <UnitTestResult executionId="c05b5f5e-db4c-4a48-858a-966890470f51" testId="7cef3215-2cee-d520-dee6-331f50c8046a" testName="Tetris.Tests.GameTests.InputRepeatIsRateLimitedAndRejectsNonFiniteTime" computerName="SEVENTONSTOM" duration="00:00:00.0004768" startTime="2026-12-08T20:40:59.3343530+08:00" endTime="2026-12-08T20:40:59.3343808+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c05b5f5e-db4c-4a48-858a-966890470f51" />
+    <UnitTestResult executionId="9f877876-b12b-4399-8eca-e39b08fa99dd" testId="221a38e9-02cb-62c5-6ad9-dfe5893e908f" testName="Tetris.Tests.GameTests.FailedRotationLeavesStateUnchanged" computerName="SEVENTONSTOM" duration="00:00:00.0001717" startTime="2026-12-08T20:40:59.3346571+08:00" endTime="2026-12-08T20:40:59.3346930+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f877876-b12b-4399-8eca-e39b08fa99dd" />
+    <UnitTestResult executionId="da192dda-228a-4228-bdb1-6fcae0f3ca6f" testId="69b986ef-356b-6a0f-53c9-bdc11c989a64" testName="Tetris.Tests.GameTests.HardAndSoftDropNeverGiveExtraPoints" computerName="SEVENTONSTOM" duration="00:00:00.0000986" startTime="2026-12-08T20:40:59.8338805+08:00" endTime="2026-12-08T20:40:59.8339162+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da192dda-228a-4228-bdb1-6fcae0f3ca6f" />
+    <UnitTestResult executionId="3f80dedf-de94-465e-8a81-f5d9d8137ff2" testId="772d98b3-d4eb-f1f3-b1b3-34f845bf874a" testName="Tetris.Tests.GameTests.GravityMovesOnlyAfterInterval" computerName="SEVENTONSTOM" duration="00:00:00.0002684" startTime="2026-12-08T20:40:59.3409973+08:00" endTime="2026-12-08T20:40:59.3410195+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f80dedf-de94-465e-8a81-f5d9d8137ff2" />
+    <UnitTestResult executionId="d29ba4c4-e873-42d6-a20c-270be04d7685" testId="c814a347-9c0b-7ed6-6b92-a59efd651c40" testName="Tetris.Tests.StorageTests.DirectoryWhereFileShouldBeDoesNotCrash" computerName="SEVENTONSTOM" duration="00:00:00.0020190" startTime="2026-12-08T20:40:59.3540275+08:00" endTime="2026-12-08T20:40:59.3557666+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d29ba4c4-e873-42d6-a20c-270be04d7685" />
+    <UnitTestResult executionId="f9a9b385-fa01-43a7-a43c-adea0ffeb13b" testId="68e832ae-c9de-d787-13fc-070c2bd26ec2" testName="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: Z)" computerName="SEVENTONSTOM" duration="00:00:00.0000076" startTime="2026-12-08T20:40:59.3340449+08:00" endTime="2026-12-08T20:40:59.3340745+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9a9b385-fa01-43a7-a43c-adea0ffeb13b" />
+    <UnitTestResult executionId="1979d573-8fff-4753-ba72-b99187dd50f1" testId="6c263b38-16eb-852b-9232-5d294bf8be34" testName="Tetris.Tests.GameTests.SpawnCollisionEndsGameAndFurtherInputIsIgnored" computerName="SEVENTONSTOM" duration="00:00:00.0001151" startTime="2026-12-08T20:40:59.3406839+08:00" endTime="2026-12-08T20:40:59.3407229+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1979d573-8fff-4753-ba72-b99187dd50f1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tetris.Tests.StorageTests.NegativeScoreCannotBePersisted" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="c069d147-6e5e-ebf9-0308-9c527346a965">
+      <Execution id="586ef9f5-3711-464d-baa8-2b2886eccc50" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="NegativeScoreCannotBePersisted" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;!DOCTYPE a [&lt;!ENTITY x SYSTEM 'file:///never-read&quot;···)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="f632c50d-0584-6a07-1113-b792054efd55">
+      <Execution id="6613e9c7-19d4-4264-9f1f-094582b063cf" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="CorruptOrInvalidSaveIsRecoverable" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.GravityMovesOnlyAfterInterval" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="772d98b3-d4eb-f1f3-b1b3-34f845bf874a">
+      <Execution id="3f80dedf-de94-465e-8a81-f5d9d8137ff2" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="GravityMovesOnlyAfterInterval" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.InputRepeatIsRateLimitedAndRejectsNonFiniteTime" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="7cef3215-2cee-d520-dee6-331f50c8046a">
+      <Execution id="c05b5f5e-db4c-4a48-858a-966890470f51" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="InputRepeatIsRateLimitedAndRejectsNonFiniteTime" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: J)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="ce9a7fd1-0ea5-4d29-e2ad-8f1d91e5393a">
+      <Execution id="085b79fc-fb04-40ac-ac40-9ace62dbfc57" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 1)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="d8b11cf6-9fe8-08e6-b239-9a0ac714a112">
+      <Execution id="e612e55d-813b-4c3f-b08e-77a04ad7cdc9" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="ClearsConsecutiveRowsAndAwardsExactly100PerRow" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.RapidRandomInputsMaintainBoardAndCollisionInvariants" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="c72584ec-8f82-3ae4-83fd-ff448efe1ce8">
+      <Execution id="7ba2adad-4a7f-4601-84d4-ee9ceabddf6e" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="RapidRandomInputsMaintainBoardAndCollisionInvariants" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: L)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="05ee4dfc-0f59-c5e1-3f7e-787775a7559e">
+      <Execution id="00b96ea9-fa48-4fbc-9cae-e23efe158c21" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: S)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="322bef6e-7892-1f27-25ab-9da6b47fb2f0">
+      <Execution id="c0d7120a-1bd2-404f-80e4-54db0b6a7200" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.HardAndSoftDropNeverGiveExtraPoints" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="69b986ef-356b-6a0f-53c9-bdc11c989a64">
+      <Execution id="da192dda-228a-4228-bdb1-6fcae0f3ca6f" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="HardAndSoftDropNeverGiveExtraPoints" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.ReadonlyFileReportsFailureWithoutLosingOldScore" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="91a0cc97-54cc-d74e-049c-5a856ee0f9e7">
+      <Execution id="f4c69208-e315-476d-9f56-9138d8879ce0" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="ReadonlyFileReportsFailureWithoutLosingOldScore" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.NonAdjacentFullRowsAreBothRemoved" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="d71aa44e-3185-1078-c8ee-336d3930d103">
+      <Execution id="261482db-ee3a-4c47-9518-13038f9b99ce" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="NonAdjacentFullRowsAreBothRemoved" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.MissingSaveReturnsZeroAndCreatesDirectoryOnSave" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="d0b7c275-8970-1135-8e03-fe8d88b0439f">
+      <Execution id="f3958fda-b267-4cde-b425-7771f37b6ef5" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="MissingSaveReturnsZeroAndCreatesDirectoryOnSave" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;HighScore&gt;&lt;Version&gt;2&lt;/Version&gt;&lt;Score&gt;100&lt;/Score&gt;&lt;&quot;···)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="e6937da8-448e-3a40-41e9-447ed85423ca">
+      <Execution id="375af30b-62ce-48f9-ba8d-b946cdd300a1" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="CorruptOrInvalidSaveIsRecoverable" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;HighScore&gt;&lt;Score&gt;999999999999999999999999&lt;/Score&gt;&quot;···)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="f8adb7b6-c8ac-ad61-8899-f02d87924fbd">
+      <Execution id="5eee7d42-3d2e-43ca-963a-f8e7bc003bb3" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="CorruptOrInvalidSaveIsRecoverable" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.SpawnCollisionEndsGameAndFurtherInputIsIgnored" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="6c263b38-16eb-852b-9232-5d294bf8be34">
+      <Execution id="1979d573-8fff-4753-ba72-b99187dd50f1" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="SpawnCollisionEndsGameAndFurtherInputIsIgnored" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.RowCompactionPreservesCellsAboveClearedRows" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="3501babb-7d01-0e32-3993-523ea194eeda">
+      <Execution id="8a64fa52-49cc-4d2a-9ae4-d6d4e189f0be" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="RowCompactionPreservesCellsAboveClearedRows" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: O)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="5a115c6a-216d-b5db-c6d6-251fa9e8e443">
+      <Execution id="877fc6ba-60f5-4ce4-b5a2-dab49754ceec" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.InvalidCommandsAndNegativeTimeHaveNoEffect" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="f997b360-5971-8b12-c060-a5889bc8f9a3">
+      <Execution id="41620d3d-5214-4d2e-8de7-1503cd4a4689" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="InvalidCommandsAndNegativeTimeHaveNoEffect" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;&lt;HighScore&gt;&lt;Version&gt;1&lt;/Version&gt;&lt;Score&gt;-1&lt;/Score&gt;&lt;/&quot;···)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="0de3ea32-7407-825c-7337-6f0ceb1ecea9">
+      <Execution id="15b37f2d-d8e3-4036-aeae-8d4aac899139" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="CorruptOrInvalidSaveIsRecoverable" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 2)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="a93b1717-d390-cfd3-e381-28a578596103">
+      <Execution id="73d80d35-c2f9-4cb4-8d8f-33c8095524d7" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="ClearsConsecutiveRowsAndAwardsExactly100PerRow" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.CorruptPrimaryRecoversBackupAndCanBeRepaired" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="d6e1254b-4ef6-da8a-3c68-7897b86ce4a0">
+      <Execution id="3078718d-5238-4cd2-a840-5fe828b9583c" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="CorruptPrimaryRecoversBackupAndCanBeRepaired" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.CorruptOrInvalidSaveIsRecoverable(contents: &quot;not xml&quot;)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="fddd2fe9-bcf7-a59b-4c59-06650b27ed38">
+      <Execution id="c60dd6ac-c5d0-470f-b3f2-905c460e2cb4" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="CorruptOrInvalidSaveIsRecoverable" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: T)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="8000c0af-05df-434b-16f9-8f5c5fbd4869">
+      <Execution id="7e560cee-2289-4c57-936b-2335be8a17cd" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.LockedFileReportsFailureAndRetryWorks" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="48413ee5-ec11-3c1b-fa26-449a36a61fec">
+      <Execution id="8d76951d-4c69-4f21-8e3f-9abc75fb10df" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="LockedFileReportsFailureAndRetryWorks" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.LongStallDoesNotDropManyRowsAtOnce" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="787f6d12-5e83-6806-bbbf-6c6bbca07e0c">
+      <Execution id="0cba35ae-4e72-4f25-ad16-b84757aaf2ed" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="LongStallDoesNotDropManyRowsAtOnce" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FailedRotationLeavesStateUnchanged" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="221a38e9-02cb-62c5-6ad9-dfe5893e908f">
+      <Execution id="9f877876-b12b-4399-8eca-e39b08fa99dd" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FailedRotationLeavesStateUnchanged" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: Z)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="68e832ae-c9de-d787-13fc-070c2bd26ec2">
+      <Execution id="f9a9b385-fa01-43a7-a43c-adea0ffeb13b" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.SnapshotDeepCopiesBoardAndFutureRandomSequence" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="150bb9b3-9644-d7b5-b0ab-d93213c50784">
+      <Execution id="4555f1b9-7cae-4d8f-8113-ed165944fdb9" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="SnapshotDeepCopiesBoardAndFutureRandomSequence" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.DirectoryWhereFileShouldBeDoesNotCrash" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="c814a347-9c0b-7ed6-6b92-a59efd651c40">
+      <Execution id="d29ba4c4-e873-42d6-a20c-270be04d7685" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="DirectoryWhereFileShouldBeDoesNotCrash" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.CollisionRejectsWallsFloorAndOccupiedCells" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="7c0e1ca3-df02-0b96-5400-52482dcac777">
+      <Execution id="347cc35a-777b-4dac-88fc-1394b200e574" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="CollisionRejectsWallsFloorAndOccupiedCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.OversizedXmlIsRejectedWithoutParsingIt" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="bc4d86b2-4ebc-1d43-fefa-a70bb35eea57">
+      <Execution id="a95c962d-38fe-46b6-a4fa-8b52e062a7bc" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="OversizedXmlIsRejectedWithoutParsingIt" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.RotationKicksAwayFromRightWall" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="763058f0-4e0f-240b-d0e1-44b30bb32810">
+      <Execution id="03c25dce-ab52-48b0-b2c5-e0515d3bbe45" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="RotationKicksAwayFromRightWall" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.GhostStopsOnFloorWithoutChangingActivePiece" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="46b92d9d-d241-fbda-e4d1-ef30cc7be52c">
+      <Execution id="9d8cb8a9-94dd-4bd6-8987-c668e506331f" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="GhostStopsOnFloorWithoutChangingActivePiece" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.ReadonlyDirectoryReportsFailureAndRecoversAfterPermissionRestored" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="aac7c7df-4875-ad52-2554-03ba45ef6f49">
+      <Execution id="7dff21c2-d5d6-40fd-b930-d0d9a1731ffa" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="ReadonlyDirectoryReportsFailureAndRecoversAfterPermissionRestored" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 3)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="95fc8db2-6788-718f-798c-ff46d7921b83">
+      <Execution id="c4fd51cd-288e-4fb5-a42b-7e78d6116475" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="ClearsConsecutiveRowsAndAwardsExactly100PerRow" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.ClearsConsecutiveRowsAndAwardsExactly100PerRow(rows: 4)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="a7378192-0bd2-e41d-8ee5-0ffaea77d184">
+      <Execution id="f55a8816-72aa-4f74-b68e-02b379d7ba4c" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="ClearsConsecutiveRowsAndAwardsExactly100PerRow" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.StorageTests.SaveNeverLowersExistingHighScoreAndKeepsBackup" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="14be39da-41c8-9a76-58a6-cbfa96f1d7a4">
+      <Execution id="5d2faf9d-b092-4f59-80f3-975d5d5b5710" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.StorageTests" name="SaveNeverLowersExistingHighScoreAndKeepsBackup" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.SimultaneousLeftRightCancelAndClearRemovesHeldKeys" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="8994369a-200e-53a6-8ea4-e5f72225da10">
+      <Execution id="692fbf0b-b884-4dab-8097-fdea2172a81f" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="SimultaneousLeftRightCancelAndClearRemovesHeldKeys" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.LevelIncreasesAtTenLinesAndSpeedsUp" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="881072af-4e57-1c15-60fd-e4591b8093ad">
+      <Execution id="b29f460a-6741-401f-9a0d-0c8f9f7f42c2" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="LevelIncreasesAtTenLinesAndSpeedsUp" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.BoardIsExactly12By16AndStartsEmpty" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="1516626c-be7e-9b83-1995-b06fe1a46df1">
+      <Execution id="b500763e-8d8f-4627-a679-dcc4f3563bb3" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="BoardIsExactly12By16AndStartsEmpty" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.FourRotationsRestoreOriginalCells(kind: I)" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="8b6fb5e8-ad26-3900-de44-880235c20577">
+      <Execution id="0724f523-fc37-44aa-af51-cd428ab298a7" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="FourRotationsRestoreOriginalCells" />
+    </UnitTest>
+    <UnitTest name="Tetris.Tests.GameTests.PauseFreezesInputAndTime" storage="c:\users\seventonstom\desktop\大三上\c#\俄罗斯方块\tests\tetris.tests\bin\release\net10.0\tetris.tests.dll" id="7c0c7707-98fd-f815-16d8-10ae00ce1906">
+      <Execution id="ea71e10e-bd05-4ab2-91bc-64689998ca5f" />
+      <TestMethod codeBase="C:\Users\seventonsTOM\Desktop\大三上\C#\俄罗斯方块\tests\Tetris.Tests\bin\Release\net10.0\Tetris.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tetris.Tests.GameTests" name="PauseFreezesInputAndTime" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="46b92d9d-d241-fbda-e4d1-ef30cc7be52c" executionId="9d8cb8a9-94dd-4bd6-8987-c668e506331f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6e1254b-4ef6-da8a-3c68-7897b86ce4a0" executionId="3078718d-5238-4cd2-a840-5fe828b9583c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05ee4dfc-0f59-c5e1-3f7e-787775a7559e" executionId="00b96ea9-fa48-4fbc-9cae-e23efe158c21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="881072af-4e57-1c15-60fd-e4591b8093ad" executionId="b29f460a-6741-401f-9a0d-0c8f9f7f42c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="763058f0-4e0f-240b-d0e1-44b30bb32810" executionId="03c25dce-ab52-48b0-b2c5-e0515d3bbe45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c069d147-6e5e-ebf9-0308-9c527346a965" executionId="586ef9f5-3711-464d-baa8-2b2886eccc50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a93b1717-d390-cfd3-e381-28a578596103" executionId="73d80d35-c2f9-4cb4-8d8f-33c8095524d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc4d86b2-4ebc-1d43-fefa-a70bb35eea57" executionId="a95c962d-38fe-46b6-a4fa-8b52e062a7bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0de3ea32-7407-825c-7337-6f0ceb1ecea9" executionId="15b37f2d-d8e3-4036-aeae-8d4aac899139" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8b11cf6-9fe8-08e6-b239-9a0ac714a112" executionId="e612e55d-813b-4c3f-b08e-77a04ad7cdc9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f997b360-5971-8b12-c060-a5889bc8f9a3" executionId="41620d3d-5214-4d2e-8de7-1503cd4a4689" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aac7c7df-4875-ad52-2554-03ba45ef6f49" executionId="7dff21c2-d5d6-40fd-b930-d0d9a1731ffa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d71aa44e-3185-1078-c8ee-336d3930d103" executionId="261482db-ee3a-4c47-9518-13038f9b99ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48413ee5-ec11-3c1b-fa26-449a36a61fec" executionId="8d76951d-4c69-4f21-8e3f-9abc75fb10df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0b7c275-8970-1135-8e03-fe8d88b0439f" executionId="f3958fda-b267-4cde-b425-7771f37b6ef5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce9a7fd1-0ea5-4d29-e2ad-8f1d91e5393a" executionId="085b79fc-fb04-40ac-ac40-9ace62dbfc57" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6937da8-448e-3a40-41e9-447ed85423ca" executionId="375af30b-62ce-48f9-ba8d-b946cdd300a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8994369a-200e-53a6-8ea4-e5f72225da10" executionId="692fbf0b-b884-4dab-8097-fdea2172a81f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14be39da-41c8-9a76-58a6-cbfa96f1d7a4" executionId="5d2faf9d-b092-4f59-80f3-975d5d5b5710" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7c0c7707-98fd-f815-16d8-10ae00ce1906" executionId="ea71e10e-bd05-4ab2-91bc-64689998ca5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3501babb-7d01-0e32-3993-523ea194eeda" executionId="8a64fa52-49cc-4d2a-9ae4-d6d4e189f0be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b6fb5e8-ad26-3900-de44-880235c20577" executionId="0724f523-fc37-44aa-af51-cd428ab298a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8000c0af-05df-434b-16f9-8f5c5fbd4869" executionId="7e560cee-2289-4c57-936b-2335be8a17cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fddd2fe9-bcf7-a59b-4c59-06650b27ed38" executionId="c60dd6ac-c5d0-470f-b3f2-905c460e2cb4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8adb7b6-c8ac-ad61-8899-f02d87924fbd" executionId="5eee7d42-3d2e-43ca-963a-f8e7bc003bb3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91a0cc97-54cc-d74e-049c-5a856ee0f9e7" executionId="f4c69208-e315-476d-9f56-9138d8879ce0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c72584ec-8f82-3ae4-83fd-ff448efe1ce8" executionId="7ba2adad-4a7f-4601-84d4-ee9ceabddf6e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1516626c-be7e-9b83-1995-b06fe1a46df1" executionId="b500763e-8d8f-4627-a679-dcc4f3563bb3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="322bef6e-7892-1f27-25ab-9da6b47fb2f0" executionId="c0d7120a-1bd2-404f-80e4-54db0b6a7200" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95fc8db2-6788-718f-798c-ff46d7921b83" executionId="c4fd51cd-288e-4fb5-a42b-7e78d6116475" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5a115c6a-216d-b5db-c6d6-251fa9e8e443" executionId="877fc6ba-60f5-4ce4-b5a2-dab49754ceec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7378192-0bd2-e41d-8ee5-0ffaea77d184" executionId="f55a8816-72aa-4f74-b68e-02b379d7ba4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f632c50d-0584-6a07-1113-b792054efd55" executionId="6613e9c7-19d4-4264-9f1f-094582b063cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="150bb9b3-9644-d7b5-b0ab-d93213c50784" executionId="4555f1b9-7cae-4d8f-8113-ed165944fdb9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="787f6d12-5e83-6806-bbbf-6c6bbca07e0c" executionId="0cba35ae-4e72-4f25-ad16-b84757aaf2ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7c0e1ca3-df02-0b96-5400-52482dcac777" executionId="347cc35a-777b-4dac-88fc-1394b200e574" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7cef3215-2cee-d520-dee6-331f50c8046a" executionId="c05b5f5e-db4c-4a48-858a-966890470f51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="221a38e9-02cb-62c5-6ad9-dfe5893e908f" executionId="9f877876-b12b-4399-8eca-e39b08fa99dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69b986ef-356b-6a0f-53c9-bdc11c989a64" executionId="da192dda-228a-4228-bdb1-6fcae0f3ca6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="772d98b3-d4eb-f1f3-b1b3-34f845bf874a" executionId="3f80dedf-de94-465e-8a81-f5d9d8137ff2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c814a347-9c0b-7ed6-6b92-a59efd651c40" executionId="d29ba4c4-e873-42d6-a20c-270be04d7685" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68e832ae-c9de-d787-13fc-070c2bd26ec2" executionId="f9a9b385-fa01-43a7-a43c-adea0ffeb13b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c263b38-16eb-852b-9232-5d294bf8be34" executionId="1979d573-8fff-4753-ba72-b99187dd50f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="43" executed="43" passed="43" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.05]   Discovering: Tetris.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  Tetris.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    Tetris.Tests&#xD;
+[xUnit.net 00:00:00.72]   Finished:    Tetris.Tests&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="SEVENTONSTOM" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="SEVENTONSTOM\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>
