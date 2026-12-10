@@ -21,6 +21,8 @@ internal static class Program
         form.Down(Keys.Enter); form.Down(Keys.Enter);
         Check(form.CurrentSnapshot.Status == GameStatus.Running, "Enter starts once");
         form.Up(Keys.Enter);
+        form.Down(Keys.C); form.Up(Keys.C);
+        Check(form.CurrentSnapshot.Held is null, "classic mode ignores C");
         form.Down(Keys.X); var rotated = form.CurrentSnapshot.Active;
         form.Down(Keys.X); form.Down(Keys.X);
         Check(form.CurrentSnapshot.Active == rotated, "held rotation fires once"); form.Up(Keys.X);
@@ -41,6 +43,26 @@ internal static class Program
         Check(form.CurrentSnapshot.Status == GameStatus.Paused, "resize keeps pause");
         form.Close(); WaitUntil(() => form.IsDisposed);
         Console.WriteLine("PASS: initial state, Enter, rotation debounce, pause debounce, resume, focus loss, hard drop rendering, resize rendering, async close.");
+
+        using var practice = new CheckForm(new MemoryStore());
+        practice.Show(); Pump();
+        practice.Controls.OfType<Button>().Single(b => b.Text == "切换到练习模式").PerformClick();
+        Check(practice.CurrentSnapshot.Mode == GameMode.Practice, "practice mode can be selected before starting");
+        Capture(practice, Path.Combine(output, "practice-ready.png"));
+        practice.Down(Keys.Enter); practice.Up(Keys.Enter);
+        var startingKind = practice.CurrentSnapshot.Active.Kind;
+        practice.Down(Keys.C);
+        Check(practice.CurrentSnapshot.Held == startingKind, "C holds the active piece");
+        practice.Down(Keys.Space); practice.Up(Keys.Space);
+        var afterDrop = practice.CurrentSnapshot.Active;
+        practice.Down(Keys.C);
+        Check(practice.CurrentSnapshot.Active == afterDrop, "holding C cannot swap the next piece after hard drop");
+        practice.Up(Keys.C);
+        practice.Down(Keys.C); practice.Up(Keys.C);
+        Check(!practice.CurrentSnapshot.CanHold && practice.CurrentSnapshot.Active.Kind == startingKind,
+            "pressing C again swaps the held piece");
+        Capture(practice, Path.Combine(output, "practice-running.png"));
+        practice.Close(); WaitUntil(() => practice.IsDisposed);
 
         using var warning = new CheckForm(new MemoryStore(fail: true));
         warning.Show(); Pump();

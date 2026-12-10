@@ -1,16 +1,16 @@
-# 俄罗斯方块 · C# 课程设计第一版
+# 俄罗斯方块 · C# 课程设计
 
-按《大作业要求.md》实现基础玩法、XML 高分、逻辑与界面分离、单元测试和异常恢复；本版未实现任何可选扩展。
+使用 C# 和 Windows Forms 实现 12×16 方块游戏，支持经典模式、练习模式和 XML 高分存档。
 
 ## 直接运行
 
-打开 `运行程序/俄罗斯方块.exe`。这是 Windows x64 的自包含发布版，已包含 .NET 10 运行时，无须另装 .NET 或 Visual Studio。适用于 Windows 10/11 x64。
+如果已取得自包含发布版，打开其中的 `俄罗斯方块.exe`。发布版适用于 Windows 10/11 x64，已包含 .NET 10 运行时。Git 仓库中的源码可以按下文构建。
 
-第一次启动为准备界面，按 Enter 或点击“开始游戏”。最高分显示为十六进制，例如 100 分显示 `0x64`。
+首次打开默认为经典模式。在准备界面或一局结束后，可以点击“切换到练习模式”或“切换到经典模式”。按 Enter 或点击“开始游戏”开局。最高分显示为十六进制，例如 100 分显示 `0x64`。
 
 ## 从源码构建
 
-开发环境：Windows 10/11、.NET 10 SDK；本次验证为 SDK 10.0.401 / Runtime 10.0.12。界面使用 Windows Forms。游戏运行不依赖第三方包，测试项目使用 xUnit、Microsoft.NET.Test.Sdk 和 coverlet.collector，首次还原测试包需要联网。
+开发环境为 Windows 10/11 和 .NET 10 SDK，界面使用 Windows Forms。游戏运行不依赖第三方包，测试项目使用 xUnit、Microsoft.NET.Test.Sdk 和 coverlet.collector，首次还原测试包需要联网。
 
 在本文件所在目录运行：
 
@@ -42,6 +42,7 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
 | ↓ / S | 加速下落；支持长按 |
 | ↑ / X、Z | 顺时针、逆时针旋转；每次按下旋转一次 |
 | Space | 直接落地；每次按下生效一次 |
+| C | 练习模式中暂存或换回方块；每个方块落地前可操作一次 |
 | P / Esc | 暂停、继续 |
 | R | 重新开始；进行中的一局会询问是否放弃 |
 
@@ -55,7 +56,9 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
 - 初始等级为 1，每累计消除 10 行升一级，最高 20 级；间隔 `max(80, 800 - 40 × (等级 - 1))` 毫秒。
 - 下落失败后立即锁定；新方块生成位置被占用即游戏结束。
 - 旋转失败会完整回滚。使用有限的左右/向上踢墙尝试，不宣称实现完整 SRS。
-- 方块使用均匀伪随机抽取，允许连续重复；克隆状态同时复制随机状态。没有 AI、双人或回放模式。
+- 经典模式独立随机抽取方块，允许连续重复。
+- 练习模式每次洗牌七种方块，每袋七种各出现一次。首次暂存从预览中取下一块，后续暂存与暂存区交换。换入方块从初始位置和朝向生成，位置被占用时结束本局。练习成绩不计入经典模式的历史最高分。
+- 快照同时复制棋盘、计时、随机状态、剩余袋序列与暂存状态。
 - 浅色描边为落点预览，不占用棋盘格。
 
 ## XML 存档及异常恢复
@@ -86,7 +89,7 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
   Tetris.sln
   src/Tetris.Core/          状态、玩法、输入重复控制、XML 存储
   src/Tetris.WinForms/      窗口、绘制、按键映射、后台保存协调
-  tests/Tetris.Tests/       43 个 xUnit 测试用例
+  tests/Tetris.Tests/       规则、练习模式与存档的 xUnit 测试
   tools/Tetris.Benchmarks/  可重复的纯逻辑性能测量
   tools/Tetris.UiChecks/    程序内部的界面集成检查与离屏渲染
   tools/build_report.py     按原模板生成报告初稿（需模板、验证产物及 python-docx）
@@ -95,8 +98,8 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
   artifacts/               可重新生成的构建、覆盖率与渲染中间产物
 ```
 
-核心库不引用 Windows Forms。`GameState.Clone()` 深复制棋盘、计时和随机状态；`GameSession(GameState)` 再复制传入状态，外部快照不会修改正在运行的游戏。`IHighScoreStore` 只抽象高分读写，便于故障模拟，不属于题目中的可选可扩展玩法功能。
+核心库不引用 Windows Forms。`GameState.Clone()` 复制整局状态，`GameSession(GameState)` 再复制传入状态，外部快照不会修改正在运行的游戏。`IHighScoreStore` 抽象高分读写，便于模拟存档故障。
 
-同学可以分别负责核心测试、界面人工验收、报告修改和真实开发日志；修改后先跑测试再合并。详见 `docs/协作与验收.md`。**报告是初稿**，成员姓名、学号、组名、贡献比需按实际补齐。扩展15分、至少4天12次Git提交、演示视频、现场答辩尚未完成，不能据此声称已经满足100分全部条件。
+同学可以分别负责核心测试、界面人工验收、报告修改和真实开发日志，修改后先跑测试再合并。详见 `docs/协作与验收.md`。报告和已归档的验证材料基于第一版，成员姓名、学号、组名和贡献比需按实际补齐。
 
-桌面交互检查被物理 Esc 中止，已停止外部窗口操作。已完成的界面检查属于程序内部集成检查及离屏绘制，物理键盘长按、系统缩放切换和长时间试玩请按验收表复核。
+界面检查工具覆盖程序内部的按键处理与离屏绘制。人工验收步骤见 `docs/协作与验收.md`。

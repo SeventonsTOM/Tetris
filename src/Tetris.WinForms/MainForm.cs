@@ -19,7 +19,7 @@ public class MainForm : Form
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private readonly InputRepeater input = new();
     private readonly HashSet<Keys> pressed = [];
-    private readonly Button primary = new(), restart = new(), retry = new();
+    private readonly Button primary = new(), restart = new(), retry = new(), mode = new();
     private GameSession session = new(Random.Shared.Next());
     private GameState view;
     private long highScore;
@@ -50,9 +50,11 @@ public class MainForm : Form
         AccessibleName = "12列16行俄罗斯方块";
         ConfigureButton(primary, "开始游戏", Accent, Color.FromArgb(13, 30, 33));
         ConfigureButton(restart, "重新开始  R", Color.FromArgb(40, 56, 77), Color.White);
+        ConfigureButton(mode, "切换到练习模式", Color.FromArgb(40, 56, 77), Color.White);
         ConfigureButton(retry, "重试保存", Color.FromArgb(40, 56, 77), Color.White);
         primary.Click += (_, _) => TogglePlay();
         restart.Click += (_, _) => Restart();
+        mode.Click += (_, _) => SwitchMode();
         retry.Click += async (_, _) => await SaveBestAsync(true);
         timer.Tick += (_, _) => TickGame();
         Resize += (_, _) => { PositionControls(); Invalidate(); };
@@ -89,6 +91,7 @@ public class MainForm : Form
         offsetY = (ClientSize.Height - DesignHeight * scale) / 2;
         SetBounds(primary, 510, 615, 222, 48);
         SetBounds(restart, 748, 615, 222, 48);
+        SetBounds(mode, 510, 674, 222, 36);
         SetBounds(retry, 839, 718, 131, 32);
     }
 
@@ -111,11 +114,13 @@ public class MainForm : Form
     private void RefreshView()
     {
         view = session.Snapshot();
-        highScore = Math.Max(highScore, view.Score);
+        if (view.Mode == GameMode.Classic) highScore = Math.Max(highScore, view.Score);
         primary.Text = view.Status switch { GameStatus.Ready => "开始游戏  Enter", GameStatus.Running => "暂停游戏  P", GameStatus.Paused => "继续游戏  P", _ => "再来一局  Enter" };
+        mode.Visible = view.Status is GameStatus.Ready or GameStatus.GameOver;
+        mode.Text = view.Mode == GameMode.Classic ? "切换到练习模式" : "切换到经典模式";
         retry.Visible = storageWarning is not null;
         retry.Enabled = !storageBusy;
-        AccessibleDescription = $"分数 {view.HexScore}，等级 {view.Level}，消行 {view.Lines}，状态 {view.Status}";
+        AccessibleDescription = $"{ModeText()}，分数 {view.HexScore}，等级 {view.Level}，消行 {view.Lines}，状态 {view.Status}";
         if (view.Status == GameStatus.GameOver) ClearInput();
         if (loaded && highScore > savedScore && !storageBusy && storageWarning is null) _ = SaveBestAsync(false);
         Invalidate();
@@ -151,8 +156,8 @@ public class MainForm : Form
 
     private void TogglePlay()
     {
-        if (view.Status == GameStatus.GameOver) session = new(Random.Shared.Next());
-        if (session.Snapshot().Status == GameStatus.Ready) session.Start();
+        if (view.Status == GameStatus.GameOver) session = new(Random.Shared.Next(), view.Mode);
+        if (view.Status is GameStatus.Ready or GameStatus.GameOver) session.Start();
         else session.Apply(GameCommand.TogglePause);
         ClearInput(); lastTick = clock.Elapsed.TotalMilliseconds;
         RefreshView();
@@ -165,8 +170,17 @@ public class MainForm : Form
             PauseForFocusLoss();
             if (MessageBox.Show(this, "放弃当前这一局并重新开始？", "重新开始", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         }
-        session = new(Random.Shared.Next()); session.Start();
+        session = new(Random.Shared.Next(), view.Mode); session.Start();
         ClearInput(); RefreshView();
+    }
+
+    private void SwitchMode()
+    {
+        if (view.Status is not (GameStatus.Ready or GameStatus.GameOver)) return;
+        var nextMode = view.Mode == GameMode.Classic ? GameMode.Practice : GameMode.Classic;
+        session = new(Random.Shared.Next(), nextMode);
+        ClearInput();
+        RefreshView();
     }
 
     private void ClearInput() { input.Clear(); pressed.Clear(); }
@@ -184,6 +198,7 @@ public class MainForm : Form
         Keys.Up or Keys.X => GameCommand.RotateClockwise,
         Keys.Z => GameCommand.RotateCounterclockwise,
         Keys.Space => GameCommand.HardDrop,
+        Keys.C => GameCommand.Hold,
         _ => null
     };
 
@@ -231,7 +246,7 @@ public class MainForm : Form
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
         TextAt(g, "BLOCK / 俄罗斯方块", 46, 34, 30, Color.White, true);
-        TextAt(g, "C# 课程设计    /    第一版", 48, 84, 12, Muted);
+        TextAt(g, ModeText(), 48, 84, 12, Muted);
         Fill(g, PanelColor, 842, 43, 128, 32);
         TextAt(g, "12 列 × 16 行", 854, 49, 11, Accent);
         TextAt(g, "游戏区域", 48, 125, 11, Muted);
@@ -240,25 +255,50 @@ public class MainForm : Form
         Fill(g, PanelColor, 510, 128, 460, 138);
         TextAt(g, "本局得分 / HEX", 532, 146, 11, Muted);
         TextAt(g, view.HexScore, 530, 174, 32, Accent, true);
-        TextAt(g, $"历史最高  0x{highScore:X}", 534, 235, 11, Muted);
+        string best = view.Mode == GameMode.Classic ? $"历史最高  0x{highScore:X}" : "练习成绩不计入经典高分";
+        TextAt(g, best, 534, 235, 11, Muted);
         Fill(g, PanelColor, 510, 280, 222, 92);
         Fill(g, PanelColor, 748, 280, 222, 92);
         TextAt(g, "等级 LEVEL", 532, 293, 11, Muted);
         TextAt(g, view.Level.ToString("D2"), 530, 317, 25, Color.White, true);
         TextAt(g, "已消行 LINES", 770, 293, 11, Muted);
         TextAt(g, view.Lines.ToString("D2"), 768, 317, 25, Color.White, true);
-        Fill(g, PanelColor, 510, 386, 460, 110);
-        TextAt(g, "下一个 NEXT", 532, 402, 11, Muted);
-        foreach (var c in new Piece(view.Next, 0, 0, 0).Cells()) Block(g, 756 + c.X * 24, 413 + c.Y * 24, 24, (int)view.Next);
-        TextAt(g, $"下落间隔 {view.DropIntervalMs:0} ms  ·  每 10 行升一级", 532, 466, 10, Muted);
+        DrawPreviews(g);
         TextAt(g, "← → / A D    移动       ↑ / X    顺时针旋转", 514, 516, 11, Color.FromArgb(210, 220, 235));
         TextAt(g, "↓ / S    加速下落       Z    逆时针旋转", 514, 545, 11, Color.FromArgb(210, 220, 235));
         TextAt(g, "Space    直接落地       P / Esc    暂停或继续", 514, 574, 11, Color.FromArgb(210, 220, 235));
-        TextAt(g, "规则：一次消除 k 行，获得 100 × k 分。", 48, 690, 11, Muted);
+        TextAt(g, "每消一行获得 100 分。", 48, 690, 11, Muted);
+        if (view.Mode == GameMode.Practice)
+            TextAt(g, "C  暂存或交换方块", 750, 684, 11, Accent);
         using var line = new Pen(Color.FromArgb(45, 61, 81));
         g.DrawLine(line, 48, 719, 820, 719);
         string status = !loaded ? "正在读取本地高分…" : storageBusy ? "正在保存高分…" : storageWarning ?? "本地 XML 存档已就绪 · 切换窗口时自动暂停";
         TextAt(g, status, 48, 736, 10, storageWarning is null ? Muted : Color.FromArgb(249, 207, 92), false, 778);
+    }
+
+    private string ModeText() => view.Mode == GameMode.Classic ? "经典模式" : "练习模式 · 七袋随机";
+
+    private void DrawPreviews(Graphics g)
+    {
+        bool practice = view.Mode == GameMode.Practice;
+        Fill(g, PanelColor, 510, 386, practice ? 222 : 460, 110);
+        TextAt(g, "下一个 NEXT", 532, 399, 11, Muted);
+        DrawPreview(g, view.Next, practice ? 585 : 756, 424);
+        TextAt(g, $"下落间隔 {view.DropIntervalMs:0} ms", 532, 470, 10, Muted);
+        if (!practice) return;
+
+        Fill(g, PanelColor, 748, 386, 222, 110);
+        TextAt(g, "暂存 HOLD", 770, 399, 11, Muted);
+        if (view.Held is { } held) DrawPreview(g, held, 822, 424);
+        else TextAt(g, "空", 849, 432, 12, Muted);
+        if (view.HoldUsed) TextAt(g, "落地后可再次暂存", 770, 470, 10, Muted);
+    }
+
+    private static void DrawPreview(Graphics g, Tetromino kind, int x, int y)
+    {
+        const int size = 20;
+        foreach (var cell in new Piece(kind, 0, 0, 0).Cells())
+            Block(g, x + cell.X * size, y + cell.Y * size, size, (int)kind);
     }
 
     private string StatusText() => view.Status switch { GameStatus.Ready => "准备开始", GameStatus.Running => "游戏中", GameStatus.Paused => "已暂停", _ => "本局结束" };
@@ -275,11 +315,9 @@ public class MainForm : Form
                 if (view.CellAt(x, y) != 0) Block(g, left + x * cell, top + y * cell, cell, view.CellAt(x, y));
         if (view.Status is GameStatus.Running or GameStatus.Paused)
         {
+            using var pen = new Pen(Color.FromArgb(95, Colors[(int)view.Active.Kind]), 2);
             foreach (var c in session.Ghost().Cells())
-            {
-                using var pen = new Pen(Color.FromArgb(95, Colors[(int)view.Active.Kind]), 2);
                 g.DrawRectangle(pen, left + c.X * cell + 4, top + c.Y * cell + 4, cell - 8, cell - 8);
-            }
             foreach (var c in view.Active.Cells()) Block(g, left + c.X * cell, top + c.Y * cell, cell, (int)view.Active.Kind);
         }
         if (view.Status != GameStatus.Running)
