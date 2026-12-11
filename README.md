@@ -1,6 +1,8 @@
-# 俄罗斯方块 · C# 课程设计
+# 俄罗斯方块 · C# 课程设计最终代码版
 
-使用 C# 和 Windows Forms 实现 12×16 方块游戏，支持经典模式、练习模式、XML 高分和上一局回放。
+使用 C#、.NET 10 和 Windows Forms 实现 12×16 方块游戏。整合两版的短按修复、独立回放、练习模式、七袋随机、暂存及碰撞检测优化，并完成 **SQLite 多局历史成绩与排行榜**、**文件录制回放（暂停、倍速）**。
+
+本次交付范围为代码、测试与运行说明。`docs/` 报告、旧验证数据及完成情况表保留原稿，不能作为本版测试数量或最终交付进度的依据。
 
 ## 直接运行
 
@@ -10,7 +12,7 @@
 
 ## 从源码构建
 
-开发环境为 Windows 10/11 和 .NET 10 SDK，具体版本选择见 `global.json`。界面使用 Windows Forms。游戏运行不依赖第三方包，测试项目使用 xUnit、Microsoft.NET.Test.Sdk 和 coverlet.collector，首次还原测试包需要联网。
+开发环境为 Windows 10/11 和 .NET 10 SDK，具体版本选择见 `global.json`。界面使用 Windows Forms，SQLite 使用 `Microsoft.Data.Sqlite 10.0.16` 及随包发布的原生 SQLite 引擎，无需另装数据库服务。测试使用 xUnit、Microsoft.NET.Test.Sdk 和 coverlet.collector，首次还原需要联网。
 
 在本文件所在目录运行：
 
@@ -26,7 +28,7 @@ dotnet run --project src/Tetris.WinForms -c Release
 dotnet test Tetris.sln -c Release --logger "trx;LogFileName=tests.trx" --results-directory artifacts/TestResults --collect:"XPlat Code Coverage"
 dotnet run --project tools/Tetris.UiChecks -c Release -- artifacts/ui-checks
 dotnet run --project tools/Tetris.Benchmarks -c Release
-dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o artifacts/publish
+dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o artifacts/publish
 ```
 
 最后一条命令生成 `artifacts/publish/Tetris.exe`，可以作为课程交付的 Windows 可执行文件。重新发布前先退出正在运行的旧版本。
@@ -46,6 +48,11 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
 | P / Esc | 暂停、继续 |
 | R | 重新开始；进行中的一局会询问是否放弃 |
 | 回放上一局 / Esc | 游戏结束后点击按钮回放，按 Esc 或点击退出回放返回结算 |
+| 打开回放文件 / 导出回放文件 | 从磁盘读取已完成的整局，或另存为可分享的文件 |
+| 回放时 P / Space | 暂停或继续回放；按住不会反复切换 |
+| 回放倍速下拉框 | 0.25×、0.5×、1×、2×、4×、8× |
+| 从头播放 | 从初始种子和原模式重新播放当前回放 |
+| 历史成绩 / 排行榜 | 模式筛选、得分排名或最近完成排序、分页、回放选中对局 |
 
 方向键短按一次就生效，左右同时按住时停止横移。同一方向的两套按键允许同时使用。失焦、拖动调整窗口时自动暂停正在进行的游戏，回来后需要主动继续。未知按键被忽略，Alt+F4 等系统快捷键正常可用。
 
@@ -62,9 +69,40 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
 - 快照同时复制棋盘、计时、随机状态、剩余袋序列与暂存状态。
 - 浅色描边为落点预览，不占用棋盘格。
 
-## 回放上一局
+## 文件录制与完整回放
 
-游戏结束后点击「回放上一局」，程序使用当局的模式、随机种子、操作和有效游戏时间重建棋盘，练习模式的暂存和交换也会重现。暂停期间的等待会跳过。播放期间可以随时退出，播完会停在最终棋盘。回放在独立会话中运行，使用当前程序内存保存最近完成的一局，退出程序后这段记录会清除。
+每局正常结束后自动保存回放文件。记录包括文件版本、规则版本、唯一对局 ID、模式、随机种子、生效的操作序列、每个逻辑时间步、结束时间及终局校验值。经典和练习模式都支持，暂存和交换也会重现。游戏暂停期间的等待会跳过。
+
+点击“回放上一局”，或在重启后点击“打开回放文件”，也可从排行榜选择一局回放。播放时支持暂停/继续、0.25–8 倍速、从头播放与退出。调整倍速只缩放回放时钟，原始逻辑步长不变。失焦或拖动窗口时自动暂停回放，需要主动继续。
+
+回放在独立会话运行，不更新 XML 最高分、不新增排行榜记录；退出后恢复原游戏（进行中的游戏保持暂停）。导入文件在后台校验版本、范围、操作合法性及完整终局；文件损坏、缺失、锁定、权限不足时显示提示，原游戏仍可继续。导出使用同目录临时文件、刷盘后替换，失败保留原文件并清理临时文件。
+
+单文件限制为64MB，单局最多记录100万个逻辑步骤（普通帧率下可录制数小时）；达到录制容量限制后游戏仍可继续，仍保存成绩，界面会提示本局无法生成回放。
+
+## SQLite 历史成绩与排行榜
+
+默认数据位置：
+
+```text
+%LOCALAPPDATA%/CourseTetris/
+  highscore.xml                     经典模式最高分，保留原题要求的 XML
+  history.db                        SQLite 多局成绩
+  replays/<对局ID>.tetris.json        完整回放
+```
+
+每个正常结束的对局保存模式、分数、消行、等级、有效时长和 UTC 结束时间，界面按本地时间显示。主动重开或中途关闭的未完成对局不计入历史。排行榜默认只显示经典模式，可筛选练习或全部模式，按得分或最近完成排序，每页20条。分数显示十六进制，经典和练习最高分互不混用。
+
+数据库按需创建，使用参数化 SQL、事务、约束和索引；每次操作独立连接，锁等待最多1秒。唯一对局 ID 防止重试、重启恢复、反复查看回放造成重复成绩。文件写入、查询和回放校验均在后台进行。
+
+数据库损坏、占用、只读、目录无权限或不支持的版本不会导致游戏退出，也不会自动删除原数据库。失败对局留在当前程序的重试队列中；点击“重试成绩和回放保存”可补存全部失败项。若回放文件已成功保存，数据库故障修复后重启也可从回放恢复成绩。若磁盘和数据库均无法写入，退出前需先解除限制并重试，内存中尚未保存的数据无法跨进程保留。损坏数据库可先另行备份或重命名，再重试，由有效回放恢复历史。
+
+可用独立目录演示异常，不影响真实数据：
+
+```powershell
+.\artifacts\publish\Tetris.exe --data-dir "$env:TEMP\TetrisFinalDemo"
+```
+
+`--data-dir` 指定整套数据目录，`--save-path` 可单独覆盖 XML 文件位置；只传 `--save-path` 时，扩展数据与 XML 放在同一目录。
 
 ## XML 存档及异常恢复
 
@@ -92,9 +130,9 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
 ```text
 俄罗斯方块/
   Tetris.sln
-  src/Tetris.Core/          状态、玩法、输入重复控制、XML 存储
+  src/Tetris.Core/          状态、玩法、输入控制、回放、XML/SQLite 存储与归档接口
   src/Tetris.WinForms/      窗口、绘制、按键映射、后台保存协调
-  tests/Tetris.Tests/       规则、输入、练习模式、回放和存档的 xUnit 测试
+  tests/Tetris.Tests/       规则、输入、练习、回放文件、SQLite 与故障恢复的 xUnit 测试
   tools/Tetris.Benchmarks/  可重复的纯逻辑性能测量
   tools/Tetris.UiChecks/    程序内部的界面集成检查与离屏渲染
   tools/build_report.py     按原模板生成报告初稿（需模板、验证产物及 python-docx）
@@ -106,4 +144,4 @@ dotnet publish src/Tetris.WinForms/Tetris.WinForms.csproj -c Release -r win-x64 
 
 同学可以分别负责核心测试、界面人工验收、报告修改和真实开发日志；修改后先跑测试再合并。详见 `docs/协作与验收.md`。**报告是初稿**，成员姓名、学号、组名、贡献比需按实际补齐。小组仍需核对扩展评分细则，完成至少跨4天的12次真实提交、演示视频和现场答辩。
 
-程序内部集成检查覆盖短按、窗口状态切换、暂存和回放。物理键盘长按、系统缩放切换和长时间试玩请按验收表复核。
+程序内部集成检查覆盖短按、窗口状态切换、暂存、文件回放、暂停倍速、排行榜筛选分页、归档故障重试及离屏渲染。物理键盘长按、系统缩放切换和长时间试玩请按验收表复核。

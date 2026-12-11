@@ -113,6 +113,92 @@ internal static class Program
         Capture(warning, Path.Combine(output, "storage-warning.png"));
         warning.Close(); WaitUntil(() => warning.IsDisposed);
         Console.WriteLine("PASS: storage failure is nonfatal, retry button visible, close handles failed save.");
+        CheckFinalVersion(output);
+    }
+
+    private static void CheckFinalVersion(string output)
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "TetrisFinalUiChecks", Guid.NewGuid().ToString("N"));
+        try
+        {
+            var history = new SqliteGameHistoryStore(Path.Combine(directory, "history.db"));
+            var archive = new GameArchive(history, Path.Combine(directory, "replays"));
+            using (var recorded = new CheckForm(new MemoryStore(), archive))
+            {
+                recorded.Show(); Pump();
+                recorded.Down(Keys.Enter); recorded.Up(Keys.Enter); Pump();
+                for (int i = 0; i < 100 && recorded.CurrentSnapshot.Status == GameStatus.Running; i++)
+                { recorded.Down(Keys.Space); recorded.Up(Keys.Space); }
+                WaitUntil(() => recorded.PendingArchiveWork.IsCompleted);
+                var page = history.Query(new()).Value!;
+                Check(page.Total == 1, "completed game is archived exactly once in SQLite");
+                Check(File.Exists(archive.ReplayPath(page.Items[0].Id)), "completed game writes a replay file automatically");
+                Capture(recorded, Path.Combine(output, "final-finished.png"));
+                recorded.Close(); WaitUntil(() => recorded.IsDisposed);
+            }
+            using var reopened = new CheckForm(new MemoryStore(), new GameArchive(history, archive.ReplayDirectory));
+            reopened.Show(); Pump();
+            var row = history.Query(new()).Value!.Items[0];
+            var load = reopened.LoadReplayAsync(archive.ReplayPath(row.Id));
+            WaitUntil(() => load.IsCompleted);
+            Check(load.Result && reopened.CurrentReplay is not null, "new window loads saved replay after restart");
+            reopened.Down(Keys.P); reopened.Down(Keys.P);
+            Check(reopened.CurrentReplay!.IsPaused, "replay pause key is debounced");
+            reopened.Up(Keys.P);
+            var paused = reopened.CurrentSnapshot.Active; Pump();
+            Check(reopened.CurrentSnapshot.Active == paused, "paused replay does not advance");
+            var speed = reopened.Controls.OfType<ComboBox>().Single(); speed.SelectedIndex = 5;
+            Check(reopened.CurrentReplay.Speed == 8, "replay speed selector applies eight times speed");
+            Capture(reopened, Path.Combine(output, "final-replay-paused.png"));
+            reopened.Down(Keys.P); reopened.Up(Keys.P);
+            WaitUntil(() => reopened.CurrentReplay.IsComplete);
+            Check(reopened.CurrentSnapshot.Score == row.Score, "file replay at eight times speed reaches original score");
+            Check(history.Query(new()).Value!.Total == 1, "replaying does not create a second leaderboard entry");
+            reopened.Down(Keys.Escape); reopened.Up(Keys.Escape);
+            Check(reopened.CurrentSnapshot.Status == GameStatus.Ready, "file replay restores underlying ready session on exit");
+            var broken = reopened.LoadReplayAsync(Path.Combine(directory, "missing.json"));
+            WaitUntil(() => broken.IsCompleted);
+            Check(!broken.Result && reopened.CurrentSnapshot.Status == GameStatus.Ready, "bad replay is nonfatal and preserves game");
+            reopened.Close(); WaitUntil(() => reopened.IsDisposed);
+            for (int i = 1; i <= 25; i++)
+                history.Save(new(Guid.NewGuid(), GameMode.Classic, i * 100, i, 1 + i / 10,
+                    TimeSpan.FromSeconds(i * 10), DateTimeOffset.UtcNow));
+            using (var leaderboard = new HistoryForm(archive))
+            {
+                leaderboard.ShowInTaskbar = false; leaderboard.Opacity = 0; leaderboard.StartPosition = FormStartPosition.Manual;
+                leaderboard.Location = new(-32000, -32000); leaderboard.Show();
+                var grid = leaderboard.Controls.OfType<DataGridView>().Single();
+                WaitUntil(() => grid.Rows.Count == 20);
+                Check(grid.Rows[0].Cells[2].Value?.ToString() == "0x9C4", "leaderboard displays highest score in hexadecimal");
+                Capture(leaderboard, Path.Combine(output, "final-leaderboard.png"));
+                var bottom = leaderboard.Controls.OfType<FlowLayoutPanel>().Single(p => p.Dock == DockStyle.Bottom);
+                bottom.Controls.OfType<Button>().Single(b => b.Text == "下一页").PerformClick();
+                WaitUntil(() => grid.Rows.Count == 6);
+                Check(grid.Rows[0].Cells[0].Value?.ToString() == "21", "leaderboard next page preserves ranking offset");
+                var top = leaderboard.Controls.OfType<FlowLayoutPanel>().Single(p => p.Dock == DockStyle.Top);
+                var mode = top.Controls.OfType<ComboBox>().First(); mode.SelectedIndex = 1;
+                WaitUntil(() => mode.Enabled);
+                Check(grid.Rows.Count == 0, "leaderboard practice filter excludes classic scores");
+                leaderboard.Close();
+            }
+            string blocked = Path.Combine(directory, "blocked"); File.WriteAllText(blocked, "blocks data directory");
+            var failedArchive = new GameArchive(new SqliteGameHistoryStore(Path.Combine(blocked, "history.db")), Path.Combine(blocked, "replays"));
+            using var failed = new CheckForm(new MemoryStore(), failedArchive);
+            failed.Show(); Pump(); failed.Down(Keys.Enter); failed.Up(Keys.Enter);
+            for (int i = 0; i < 100 && failed.CurrentSnapshot.Status == GameStatus.Running; i++)
+            { failed.Down(Keys.Space); failed.Up(Keys.Space); }
+            WaitUntil(() => failed.PendingArchiveWork.IsCompleted);
+            Check(failed.PendingArchives == 1, "database failure retains completed game for retry");
+            var retry = failed.Controls.OfType<Button>().Single(b => b.Text == "重试成绩和回放保存");
+            Check(retry.Visible && retry.Enabled, "archive failure offers an enabled retry button");
+            Capture(failed, Path.Combine(output, "final-database-warning.png"));
+            File.Delete(blocked); retry.PerformClick();
+            WaitUntil(() => failed.PendingArchiveWork.IsCompleted);
+            Check(failed.PendingArchives == 0 && failedArchive.History.Query(new()).Value!.Total == 1,
+                "archive retry after repairing directory saves the pending game");
+            failed.Close(); WaitUntil(() => failed.IsDisposed);
+        }
+        finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
     }
 
     private static void Check(bool pass, string description)
@@ -142,7 +228,7 @@ internal static class Program
     }
 }
 
-internal sealed class CheckForm(IHighScoreStore store) : MainForm(store)
+internal sealed class CheckForm(IHighScoreStore store, GameArchive? archive = null) : MainForm(store, archive)
 {
     protected override void OnLoad(EventArgs e)
     {

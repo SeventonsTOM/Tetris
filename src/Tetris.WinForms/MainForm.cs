@@ -4,9 +4,9 @@ using Tetris.Core;
 
 namespace Tetris.WinForms;
 
-public class MainForm : Form
+public partial class MainForm : Form
 {
-    private const int DesignWidth = 1040, DesignHeight = 790;
+    private const int DesignWidth = 1040, DesignHeight = 970;
     private static readonly Color Background = Color.FromArgb(13, 21, 35);
     private static readonly Color PanelColor = Color.FromArgb(23, 34, 52);
     private static readonly Color Muted = Color.FromArgb(150, 168, 192);
@@ -33,16 +33,18 @@ public class MainForm : Form
     private string? storageWarning;
     private double lastTick;
     private float scale = 1, offsetX, offsetY;
+    private readonly Dictionary<Control, Font> scaledFonts = [];
     internal GameState CurrentSnapshot => view.Clone();
 
-    public MainForm(IHighScoreStore store)
+    public MainForm(IHighScoreStore store, GameArchive? archive = null)
     {
         this.store = store;
+        this.archive = archive;
         input = new(command => session.Apply(command));
         view = session.Snapshot();
         Text = "俄罗斯方块 · C# 课程设计";
         ClientSize = new(DesignWidth, DesignHeight);
-        MinimumSize = new(820, 660);
+        MinimumSize = new(820, 790);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Background;
         ForeColor = Color.White;
@@ -78,6 +80,7 @@ public class MainForm : Form
             RefreshView();
         };
         FormClosing += HandleClosing;
+        InitializeFeatures();
         PositionControls();
         timer.Start();
     }
@@ -87,6 +90,14 @@ public class MainForm : Form
         button.Text = text; button.BackColor = back; button.ForeColor = fore;
         button.FlatStyle = FlatStyle.Flat; button.FlatAppearance.BorderSize = 0;
         button.Cursor = Cursors.Hand; button.TabStop = true;
+        button.Paint += (_, e) =>
+        {
+            if (button.Enabled) return;
+            using var brush = new SolidBrush(button.BackColor);
+            e.Graphics.FillRectangle(brush, button.ClientRectangle);
+            TextRenderer.DrawText(e.Graphics, button.Text, button.Font, button.ClientRectangle, Muted,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        };
         Controls.Add(button);
     }
 
@@ -100,10 +111,17 @@ public class MainForm : Form
         SetBounds(mode, 510, 674, 222, 36);
         SetBounds(replayLast, 748, 674, 222, 36);
         SetBounds(retry, 839, 718, 131, 32);
+        PositionFeatures();
     }
 
-    private void SetBounds(Control c, int x, int y, int width, int height) =>
+    private void SetBounds(Control c, int x, int y, int width, int height)
+    {
         c.SetBounds((int)(offsetX + x * scale), (int)(offsetY + y * scale), Math.Max(1, (int)(width * scale)), Math.Max(1, (int)(height * scale)));
+        float pixels = Math.Max(10, 14 * scale);
+        if (scaledFonts.TryGetValue(c, out var old) && Math.Abs(old.Size - pixels) < .1f) return;
+        var font = new Font("Microsoft YaHei UI", pixels, FontStyle.Regular, GraphicsUnit.Pixel);
+        c.Font = font; scaledFonts[c] = font; old?.Dispose();
+    }
 
     private void TickGame()
     {
@@ -136,7 +154,15 @@ public class MainForm : Form
             if (view.Mode == GameMode.Classic) highScore = Math.Max(highScore, view.Score);
             if (view.Status == GameStatus.GameOver)
             {
-                if (!wasFinished) lastReplay = session.CreateReplay();
+                if (!wasFinished)
+                {
+                    lastReplay = session.CreateReplay();
+                    if (lastReplay is { } recorded && archive is not null)
+                        QueueArchive(() => archive.Save(recorded.Recording));
+                    else if (archive is not null && session.CreateResult() is { } result)
+                        QueueArchive(() => archive.SaveResult(result));
+                    if (!session.RecordingAvailable) featureNotice = "本局录制达到容量上限，未生成回放；基础游戏仍可继续。";
+                }
                 ClearInput();
             }
             if (loaded && highScore > savedScore && !storageBusy && storageWarning is null) _ = SaveBestAsync(false);
@@ -155,6 +181,7 @@ public class MainForm : Form
         retry.Visible = storageWarning is not null;
         retry.Enabled = !storageBusy;
         AccessibleDescription = $"{ModeText()}，分数 {view.HexScore}，等级 {view.Level}，消行 {view.Lines}，状态 {StatusText()}";
+        RefreshFeatures();
         Invalidate();
     }
 
@@ -182,6 +209,8 @@ public class MainForm : Form
         // 等待已有写入，随后补存最新分数；IO 在后台，窗口仍能响应重绘。
         while (storageBusy) await Task.Delay(25);
         await SaveBestAsync(storageWarning is not null);
+        await archiveWork;
+        await fileWork;
         allowClose = true;
         Close();
     }
@@ -205,6 +234,7 @@ public class MainForm : Form
         if (playback is not null || lastReplay is not { } replay || view.Status != GameStatus.GameOver) return;
         replay.Restart();
         playback = replay;
+        playback.Speed = new[] { .25, .5, 1, 2, 4, 8 }[replaySpeed.SelectedIndex];
         ClearInput();
         lastTick = clock.Elapsed.TotalMilliseconds;
         RefreshView();
@@ -243,6 +273,7 @@ public class MainForm : Form
     private void PauseForFocusLoss()
     {
         if (playback is null && view.Status == GameStatus.Running) session.Apply(GameCommand.TogglePause);
+        if (playback is not null && !playback.IsComplete) playback.IsPaused = true;
         ClearInput(); RefreshView();
     }
 
@@ -262,12 +293,19 @@ public class MainForm : Form
     {
         Keys key = keyData & Keys.KeyCode;
         if ((keyData & Keys.Modifiers) != Keys.None) return base.ProcessCmdKey(ref msg, keyData);
+        if (closing || fileBusy)
+            return MapKey(key) is not null || key is Keys.P or Keys.Escape or Keys.Enter or Keys.R || base.ProcessCmdKey(ref msg, keyData);
         if (playback is not null)
         {
             if (key == Keys.Escape)
             {
                 ExitReplay();
                 pressed.Add(key);
+                return true;
+            }
+            if (key is Keys.P or Keys.Space)
+            {
+                if (pressed.Add(key)) ToggleReplayPause();
                 return true;
             }
             if (MapKey(key) is not null || key is Keys.P or Keys.Enter or Keys.R) return true;
@@ -338,14 +376,15 @@ public class MainForm : Form
         DrawPreviews(g);
         TextAt(g, "← → / A D    移动       ↑ / X    顺时针旋转", 514, 516, 11, Color.FromArgb(210, 220, 235));
         TextAt(g, "↓ / S    加速下落       Z    逆时针旋转", 514, 545, 11, Color.FromArgb(210, 220, 235));
-        TextAt(g, "Space    直接落地       P / Esc    暂停或继续", 514, 574, 11, Color.FromArgb(210, 220, 235));
+        TextAt(g, playback is null ? "Space    直接落地       P / Esc    暂停或继续" : "P / Space    暂停回放       Esc    退出回放", 514, 574, 11, Color.FromArgb(210, 220, 235));
         TextAt(g, "每消一行获得 100 分。", 48, 690, 11, Muted);
         if (view.Mode == GameMode.Practice && playback is null && !replayLast.Visible)
             TextAt(g, "C  暂存或交换方块", 750, 684, 11, Accent);
         using var line = new Pen(Color.FromArgb(45, 61, 81));
-        g.DrawLine(line, 48, 719, 820, 719);
+        g.DrawLine(line, 48, 882, 970, 882);
         string status = !loaded ? "正在读取本地高分…" : storageBusy ? "正在保存高分…" : storageWarning ?? "本地 XML 存档已就绪 · 切换窗口时自动暂停";
-        TextAt(g, status, 48, 736, 10, storageWarning is null ? Muted : Color.FromArgb(249, 207, 92), false, 778);
+        TextAt(g, status, 48, 900, 10, storageWarning is null ? Muted : Color.FromArgb(249, 207, 92), false, 778);
+        DrawFeatureStatus(g);
     }
 
     private string ModeText() => view.Mode == GameMode.Classic ? "经典模式" : "练习模式 · 七袋随机";
@@ -373,7 +412,7 @@ public class MainForm : Form
             Block(g, x + cell.X * size, y + cell.Y * size, size, (int)kind);
     }
 
-    private string StatusText() => playback is { } replay ? (replay.IsComplete ? "回放结束" : "正在回放") : view.Status switch
+    private string StatusText() => playback is { } replay ? (replay.IsComplete ? "回放结束" : replay.IsPaused ? "回放已暂停" : "正在回放") : view.Status switch
     {
         GameStatus.Ready => "准备开始",
         GameStatus.Running => "游戏中",
@@ -432,7 +471,13 @@ public class MainForm : Form
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) timer.Dispose();
+        if (disposing)
+        {
+            timer.Dispose();
+            featureTips.Dispose();
+            foreach (var font in scaledFonts.Values) font.Dispose();
+            scaledFonts.Clear();
+        }
         base.Dispose(disposing);
     }
 }
