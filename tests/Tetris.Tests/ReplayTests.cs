@@ -5,6 +5,38 @@ namespace Tetris.Tests;
 public class ReplayTests
 {
     [Fact]
+    public void PracticeReplayReproducesHoldSwapsAndTheFinalBoard()
+    {
+        var game = new RecordedGame(42, GameMode.Practice);
+        game.Start();
+        var initial = game.Snapshot();
+        game.Apply(GameCommand.Hold);
+        Assert.Equal(initial.Active.Kind, game.Snapshot().Held);
+        game.Apply(GameCommand.HardDrop);
+        game.Apply(GameCommand.Hold);
+        Assert.Equal(initial.Active, game.Snapshot().Active);
+
+        for (int i = 0; i < GameState.Height && game.Status == GameStatus.Running; i++)
+            game.Apply(GameCommand.HardDrop);
+        var expected = game.Snapshot();
+        var replay = game.CreateReplay();
+        Assert.NotNull(replay);
+        Assert.Equal(GameMode.Practice, replay.Snapshot().Mode);
+
+        replay.Advance(TimeSpan.Zero);
+        Assert.True(replay.IsComplete);
+        var actual = replay.Snapshot();
+        Assert.Equal(expected.Status, actual.Status);
+        Assert.Equal(expected.Active, actual.Active);
+        Assert.Equal(expected.Next, actual.Next);
+        Assert.Equal(expected.Held, actual.Held);
+        Assert.Equal(expected.HoldUsed, actual.HoldUsed);
+        for (int y = 0; y < GameState.Height; y++)
+            for (int x = 0; x < GameState.Width; x++)
+                Assert.Equal(expected.CellAt(x, y), actual.CellAt(x, y));
+    }
+
+    [Fact]
     public void CompletedRoundReplaysTimedMovesAndReachesTheSameFinalBoard()
     {
         var game = new RecordedGame(42);

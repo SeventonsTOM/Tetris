@@ -21,6 +21,8 @@ internal static class Program
         form.Down(Keys.Enter); form.Down(Keys.Enter);
         Check(form.CurrentSnapshot.Status == GameStatus.Running, "Enter starts once");
         form.Up(Keys.Enter);
+        form.Down(Keys.C); form.Up(Keys.C);
+        Check(form.CurrentSnapshot.Held is null, "classic mode ignores C");
         var initial = form.CurrentSnapshot.Active;
         form.Down(Keys.Left); form.Up(Keys.Left);
         Check(form.CurrentSnapshot.Active.X == initial.X - 1, "quick left tap moves one cell");
@@ -68,6 +70,41 @@ internal static class Program
             "replay reaches the original result");
         form.Close(); WaitUntil(() => form.IsDisposed);
         Console.WriteLine("PASS: initial state, Enter, rotation debounce, pause debounce, resume, focus loss, hard drop rendering, resize rendering, async close.");
+
+        using var practice = new CheckForm(new MemoryStore());
+        practice.Show(); Pump();
+        practice.Controls.OfType<Button>().Single(b => b.Text == "切换到练习模式").PerformClick();
+        Check(practice.CurrentSnapshot.Mode == GameMode.Practice, "practice mode can be selected before starting");
+        Capture(practice, Path.Combine(output, "practice-ready.png"));
+        practice.Down(Keys.Enter); practice.Up(Keys.Enter);
+        var startingKind = practice.CurrentSnapshot.Active.Kind;
+        practice.Down(Keys.C);
+        Check(practice.CurrentSnapshot.Held == startingKind, "C holds the active piece");
+        practice.Down(Keys.Space); practice.Up(Keys.Space);
+        var afterDrop = practice.CurrentSnapshot.Active;
+        practice.Down(Keys.C);
+        Check(practice.CurrentSnapshot.Active == afterDrop, "holding C cannot swap the next piece after hard drop");
+        practice.Up(Keys.C);
+        practice.Down(Keys.C); practice.Up(Keys.C);
+        Check(!practice.CurrentSnapshot.CanHold && practice.CurrentSnapshot.Active.Kind == startingKind,
+            "pressing C again swaps the held piece");
+        Capture(practice, Path.Combine(output, "practice-running.png"));
+        for (int i = 0; i < GameState.Height && practice.CurrentSnapshot.Status == GameStatus.Running; i++)
+        {
+            practice.Down(Keys.Space); practice.Up(Keys.Space);
+        }
+        var practiceResult = practice.CurrentSnapshot;
+        Check(practiceResult.Status == GameStatus.GameOver, "practice round finishes");
+        var switchMode = practice.Controls.OfType<Button>().Single(b => b.Visible && b.Text == "切换到经典模式");
+        var practiceReplay = practice.Controls.OfType<Button>().Single(b => b.Visible && b.Text == "回放上一局");
+        Check(!switchMode.Bounds.IntersectsWith(practiceReplay.Bounds), "mode and replay controls do not overlap");
+        practiceReplay.PerformClick();
+        Check(practice.CurrentSnapshot.Status == GameStatus.Running && practice.CurrentSnapshot.Mode == GameMode.Practice,
+            "practice replay starts in practice mode");
+        WaitUntil(() => practice.CurrentSnapshot.Status == GameStatus.GameOver);
+        Check(practice.CurrentSnapshot.Held == practiceResult.Held && practice.CurrentSnapshot.Next == practiceResult.Next,
+            "practice replay reproduces hold and next piece");
+        practice.Close(); WaitUntil(() => practice.IsDisposed);
 
         using var warning = new CheckForm(new MemoryStore(fail: true));
         warning.Show(); Pump();
