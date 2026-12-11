@@ -17,10 +17,12 @@ public class MainForm : Form
     private readonly IHighScoreStore store;
     private readonly System.Windows.Forms.Timer timer = new() { Interval = 16 };
     private readonly Stopwatch clock = Stopwatch.StartNew();
-    private readonly InputRepeater input = new();
+    private readonly InputRepeater input;
     private readonly HashSet<Keys> pressed = [];
-    private readonly Button primary = new(), restart = new(), retry = new();
-    private GameSession session = new(Random.Shared.Next());
+    private readonly Button primary = new(), restart = new(), retry = new(), replayLast = new();
+    private RecordedGame session = new(Random.Shared.Next());
+    private GameReplay? lastReplay;
+    private GameReplay? playback;
     private GameState view;
     private long highScore;
     private long savedScore;
@@ -36,6 +38,7 @@ public class MainForm : Form
     public MainForm(IHighScoreStore store)
     {
         this.store = store;
+        input = new(command => session.Apply(command));
         view = session.Snapshot();
         Text = "俄罗斯方块 · C# 课程设计";
         ClientSize = new(DesignWidth, DesignHeight);
@@ -51,9 +54,12 @@ public class MainForm : Form
         ConfigureButton(primary, "开始游戏", Accent, Color.FromArgb(13, 30, 33));
         ConfigureButton(restart, "重新开始  R", Color.FromArgb(40, 56, 77), Color.White);
         ConfigureButton(retry, "重试保存", Color.FromArgb(40, 56, 77), Color.White);
+        ConfigureButton(replayLast, "回放上一局", Color.FromArgb(40, 56, 77), Color.White);
+        replayLast.Visible = false;
         primary.Click += (_, _) => TogglePlay();
         restart.Click += (_, _) => Restart();
         retry.Click += async (_, _) => await SaveBestAsync(true);
+        replayLast.Click += (_, _) => StartReplay();
         timer.Tick += (_, _) => TickGame();
         Resize += (_, _) => { PositionControls(); Invalidate(); };
         Deactivate += (_, _) => PauseForFocusLoss();
@@ -89,6 +95,7 @@ public class MainForm : Form
         offsetY = (ClientSize.Height - DesignHeight * scale) / 2;
         SetBounds(primary, 510, 615, 222, 48);
         SetBounds(restart, 748, 615, 222, 48);
+        SetBounds(replayLast, 510, 674, 222, 36);
         SetBounds(retry, 839, 718, 131, 32);
     }
 
@@ -100,9 +107,18 @@ public class MainForm : Form
         double now = clock.Elapsed.TotalMilliseconds;
         double elapsed = Math.Clamp(now - lastTick, 0, 50);
         lastTick = now;
+        if (playback is { } replay)
+        {
+            if (!replay.IsComplete)
+            {
+                replay.Advance(TimeSpan.FromMilliseconds(elapsed));
+                RefreshView();
+            }
+            return;
+        }
         if (view.Status == GameStatus.Running)
         {
-            input.Advance(elapsed, c => session.Apply(c));
+            input.Advance(elapsed);
             session.Advance(TimeSpan.FromMilliseconds(elapsed));
             RefreshView();
         }
@@ -110,14 +126,30 @@ public class MainForm : Form
 
     private void RefreshView()
     {
-        view = session.Snapshot();
-        highScore = Math.Max(highScore, view.Score);
-        primary.Text = view.Status switch { GameStatus.Ready => "开始游戏  Enter", GameStatus.Running => "暂停游戏  P", GameStatus.Paused => "继续游戏  P", _ => "再来一局  Enter" };
+        bool wasFinished = view.Status == GameStatus.GameOver;
+        view = playback?.Snapshot() ?? session.Snapshot();
+        if (playback is null)
+        {
+            highScore = Math.Max(highScore, view.Score);
+            if (view.Status == GameStatus.GameOver)
+            {
+                if (!wasFinished) lastReplay = session.CreateReplay();
+                ClearInput();
+            }
+            if (loaded && highScore > savedScore && !storageBusy && storageWarning is null) _ = SaveBestAsync(false);
+        }
+        primary.Text = playback is not null ? "退出回放  Esc" : view.Status switch
+        {
+            GameStatus.Ready => "开始游戏  Enter",
+            GameStatus.Running => "暂停游戏  P",
+            GameStatus.Paused => "继续游戏  P",
+            _ => "再来一局  Enter"
+        };
+        restart.Enabled = playback is null;
+        replayLast.Visible = playback is null && lastReplay is not null && view.Status == GameStatus.GameOver;
         retry.Visible = storageWarning is not null;
         retry.Enabled = !storageBusy;
-        AccessibleDescription = $"分数 {view.HexScore}，等级 {view.Level}，消行 {view.Lines}，状态 {view.Status}";
-        if (view.Status == GameStatus.GameOver) ClearInput();
-        if (loaded && highScore > savedScore && !storageBusy && storageWarning is null) _ = SaveBestAsync(false);
+        AccessibleDescription = $"分数 {view.HexScore}，等级 {view.Level}，消行 {view.Lines}，状态 {StatusText()}";
         Invalidate();
     }
 
@@ -151,10 +183,33 @@ public class MainForm : Form
 
     private void TogglePlay()
     {
+        if (playback is not null)
+        {
+            ExitReplay();
+            return;
+        }
         if (view.Status == GameStatus.GameOver) session = new(Random.Shared.Next());
-        if (session.Snapshot().Status == GameStatus.Ready) session.Start();
+        if (session.Status == GameStatus.Ready) session.Start();
         else session.Apply(GameCommand.TogglePause);
         ClearInput(); lastTick = clock.Elapsed.TotalMilliseconds;
+        RefreshView();
+    }
+
+    private void StartReplay()
+    {
+        if (lastReplay is not { } replay || view.Status != GameStatus.GameOver) return;
+        replay.Restart();
+        playback = replay;
+        ClearInput();
+        lastTick = clock.Elapsed.TotalMilliseconds;
+        RefreshView();
+    }
+
+    private void ExitReplay()
+    {
+        playback = null;
+        view = session.Snapshot();
+        ClearInput();
         RefreshView();
     }
 
@@ -172,7 +227,7 @@ public class MainForm : Form
     private void ClearInput() { input.Clear(); pressed.Clear(); }
     private void PauseForFocusLoss()
     {
-        if (view.Status == GameStatus.Running) session.Apply(GameCommand.TogglePause);
+        if (playback is null && view.Status == GameStatus.Running) session.Apply(GameCommand.TogglePause);
         ClearInput(); RefreshView();
     }
 
@@ -191,12 +246,21 @@ public class MainForm : Form
     {
         Keys key = keyData & Keys.KeyCode;
         if ((keyData & Keys.Modifiers) != Keys.None) return base.ProcessCmdKey(ref msg, keyData);
+        if (playback is not null)
+        {
+            if (key == Keys.Escape)
+            {
+                ExitReplay();
+                pressed.Add(key);
+                return true;
+            }
+            if (MapKey(key) is not null || key is Keys.P or Keys.Enter or Keys.R) return true;
+        }
         if (MapKey(key) is { } command)
         {
             if (pressed.Add(key) && view.Status == GameStatus.Running)
             {
-                bool first = input.Press(command);
-                if (first && command is not GameCommand.Left and not GameCommand.Right and not GameCommand.SoftDrop) session.Apply(command);
+                input.Press(command);
                 RefreshView();
             }
             return true;
@@ -218,8 +282,15 @@ public class MainForm : Form
     protected override void OnKeyUp(KeyEventArgs e)
     {
         pressed.Remove(e.KeyCode);
-        if (MapKey(e.KeyCode) is { } command && !pressed.Any(k => MapKey(k) == command)) input.Release(command);
-        e.Handled = MapKey(e.KeyCode) is not null;
+        if (MapKey(e.KeyCode) is { } command)
+        {
+            if (playback is null && view.Status == GameStatus.Running && !pressed.Any(k => MapKey(k) == command))
+            {
+                input.Release(command);
+                RefreshView();
+            }
+            e.Handled = true;
+        }
         base.OnKeyUp(e);
     }
 
@@ -261,7 +332,13 @@ public class MainForm : Form
         TextAt(g, status, 48, 736, 10, storageWarning is null ? Muted : Color.FromArgb(249, 207, 92), false, 778);
     }
 
-    private string StatusText() => view.Status switch { GameStatus.Ready => "准备开始", GameStatus.Running => "游戏中", GameStatus.Paused => "已暂停", _ => "本局结束" };
+    private string StatusText() => playback is { } replay ? (replay.IsComplete ? "回放结束" : "正在回放") : view.Status switch
+    {
+        GameStatus.Ready => "准备开始",
+        GameStatus.Running => "游戏中",
+        GameStatus.Paused => "已暂停",
+        _ => "本局结束"
+    };
 
     private void DrawBoard(Graphics g)
     {
@@ -275,14 +352,15 @@ public class MainForm : Form
                 if (view.CellAt(x, y) != 0) Block(g, left + x * cell, top + y * cell, cell, view.CellAt(x, y));
         if (view.Status is GameStatus.Running or GameStatus.Paused)
         {
-            foreach (var c in session.Ghost().Cells())
+            var ghost = playback?.Ghost() ?? session.Ghost();
+            foreach (var c in ghost.Cells())
             {
                 using var pen = new Pen(Color.FromArgb(95, Colors[(int)view.Active.Kind]), 2);
                 g.DrawRectangle(pen, left + c.X * cell + 4, top + c.Y * cell + 4, cell - 8, cell - 8);
             }
             foreach (var c in view.Active.Cells()) Block(g, left + c.X * cell, top + c.Y * cell, cell, (int)view.Active.Kind);
         }
-        if (view.Status != GameStatus.Running)
+        if (playback is null && view.Status != GameStatus.Running)
         {
             Fill(g, Color.FromArgb(205, 9, 16, 28), left, top, 384, 512);
             string title = view.Status switch { GameStatus.Ready => "准备好了吗？", GameStatus.Paused => "游戏已暂停", _ => "本局结束" };

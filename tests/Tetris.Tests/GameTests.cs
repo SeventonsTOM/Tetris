@@ -198,26 +198,28 @@ public class GameTests
     [Fact]
     public void SimultaneousLeftRightCancelAndClearRemovesHeldKeys()
     {
-        var input = new InputRepeater(); var commands = new List<GameCommand>();
+        var commands = new List<GameCommand>();
+        var input = new InputRepeater(commands.Add);
         Assert.True(input.Press(GameCommand.Left)); Assert.False(input.Press(GameCommand.Left));
         input.Press(GameCommand.Right);
-        for (int i = 0; i < 100; i++) input.Advance(16, commands.Add);
-        Assert.Empty(commands);
-        input.Release(GameCommand.Right); input.Advance(16, commands.Add);
+        for (int i = 0; i < 100; i++) input.Advance(16);
         Assert.Equal([GameCommand.Left], commands);
-        input.Clear(); input.Advance(500, commands.Add);
-        Assert.Single(commands);
+        input.Release(GameCommand.Right);
+        Assert.Equal([GameCommand.Left, GameCommand.Left], commands);
+        input.Clear(); input.Advance(500);
+        Assert.Equal(2, commands.Count);
     }
 
     [Fact]
     public void InputRepeatIsRateLimitedAndRejectsNonFiniteTime()
     {
-        var input = new InputRepeater(); var commands = new List<GameCommand>();
+        var commands = new List<GameCommand>();
+        var input = new InputRepeater(commands.Add);
         input.Press(GameCommand.Left);
-        for (int i = 0; i < 60; i++) input.Advance(16, commands.Add);
+        for (int i = 0; i < 60; i++) input.Advance(16);
         Assert.InRange(commands.Count, 12, 18);
         int count = commands.Count;
-        input.Advance(double.NaN, commands.Add); input.Advance(double.PositiveInfinity, commands.Add);
+        input.Advance(double.NaN); input.Advance(double.PositiveInfinity);
         Assert.Equal(count, commands.Count);
     }
 
