@@ -9,6 +9,7 @@ public sealed class GameSession
     public GameSession(int seed) : this(new GameState(seed)) { }
     public GameSession(int seed, GameMode mode) => state = new GameState(seed, mode);
     public GameSession(GameState initial) => state = (initial ?? throw new ArgumentNullException(nameof(initial))).Clone();
+    public GameStatus Status => state.Status;
     public GameState Snapshot() => state.Clone();
 
     public void Start()
