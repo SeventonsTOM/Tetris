@@ -180,7 +180,7 @@ public partial class MainForm : Form
         replayLast.Visible = playback is null && lastReplay is not null && view.Status == GameStatus.GameOver;
         retry.Visible = storageWarning is not null;
         retry.Enabled = !storageBusy;
-        AccessibleDescription = $"{ModeText()}，分数 {view.HexScore}，等级 {view.Level}，消行 {view.Lines}，状态 {StatusText()}";
+        AccessibleDescription = $"{ModeText()}，分数 {view.HexScore}（十进制 {view.Score}），等级 {view.Level}，消行 {view.Lines}，状态 {StatusText()}";
         RefreshFeatures();
         Invalidate();
     }
@@ -364,8 +364,12 @@ public partial class MainForm : Form
         DrawBoard(g);
         Fill(g, PanelColor, 510, 128, 460, 138);
         TextAt(g, "本局得分 / HEX", 532, 146, 11, Muted);
-        TextAt(g, view.HexScore, 530, 174, 32, Accent, true);
-        string best = view.Mode == GameMode.Classic ? $"历史最高  0x{highScore:X}" : "练习成绩不计入经典高分";
+        TextAt(g, view.HexScore, 530, 172, 30, Accent, true);
+        using (var divider = new Pen(Color.FromArgb(45, 61, 81)))
+            g.DrawLine(divider, 712, 146, 712, 228);
+        TextAt(g, "十进制 / DEC", 736, 146, 11, Muted);
+        TextAt(g, view.Score.ToString(), 734, 172, 30, Color.White, true);
+        string best = view.Mode == GameMode.Classic ? $"历史最高  0x{highScore:X}（{highScore}）" : "练习成绩不计入经典高分";
         TextAt(g, best, 534, 235, 11, Muted);
         Fill(g, PanelColor, 510, 280, 222, 92);
         Fill(g, PanelColor, 748, 280, 222, 92);
