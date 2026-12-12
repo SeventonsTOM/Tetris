@@ -31,9 +31,9 @@ internal sealed class HistoryForm : Form
         top.Controls.AddRange([modes, order, refresh]);
         var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 86, Padding = new(8) };
         bottom.Controls.AddRange([previous, next, replay, status]);
-        foreach (string title in new[] { "序号", "模式", "得分 HEX", "消行", "等级", "有效时长", "结束时间" })
+        foreach (string title in new[] { "序号", "模式", "得分 HEX", "得分 DEC", "消行", "等级", "有效时长", "结束时间" })
             grid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = title, SortMode = DataGridViewColumnSortMode.NotSortable });
-        int[] weights = [70, 60, 105, 55, 55, 90, 230];
+        int[] weights = [70, 60, 100, 80, 55, 55, 90, 230];
         for (int i = 0; i < weights.Length; i++) grid.Columns[i].FillWeight = weights[i];
         Controls.Add(grid); Controls.Add(top); Controls.Add(bottom);
         modes.SelectedIndexChanged += async (_, _) => { offset = 0; await LoadPageAsync(); };
@@ -67,7 +67,7 @@ internal sealed class HistoryForm : Form
         for (int i = 0; i < page.Items.Count; i++)
         {
             var item = page.Items[i];
-            int row = grid.Rows.Add(offset + i + 1, item.Mode == GameMode.Classic ? "经典" : "练习", $"0x{item.Score:X}",
+            int row = grid.Rows.Add(offset + i + 1, item.Mode == GameMode.Classic ? "经典" : "练习", $"0x{item.Score:X}", item.Score,
                 item.Lines, item.Level, $"{(int)item.Duration.TotalMinutes:00}:{item.Duration.Seconds:00}",
                 item.CompletedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"));
             grid.Rows[row].Tag = item;
